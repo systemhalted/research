@@ -17,8 +17,12 @@
   (with-temp-buffer
     (insert-file-contents (expand-file-name (concat "publish/templates/" name ".html") rs-root))
     (apply #'format (buffer-string) args)))
+(defun rs-css-version ()
+  (with-temp-buffer
+    (insert-file-contents-literally (expand-file-name "assets/site.css" rs-root))
+    (secure-hash 'sha256 (current-buffer))))
 (defun rs-page (title body)
-  (rs-template "base" (rs-escape title) body))
+  (rs-template "base" (rs-escape title) (rs-css-version) body))
 (defun rs-highlights ()
   (let (items)
     (org-element-map (org-element-parse-buffer) 'headline
@@ -39,7 +43,7 @@
              (when (plist-get latest :highlights)
                (concat "<h3>In this issue</h3><ol class=\"highlights\">"
                        (mapconcat (lambda (item)
-                                    (format "<li><span class=\"stream\">%s</span><strong>%s</strong></li>"
+                                    (format "<li><span class=\"stream\">%s</span> <strong>%s</strong></li>"
                                             (rs-escape (car item)) (rs-escape (cdr item))))
                                   (plist-get latest :highlights) "") "</ol>"))
              (format "<p><a class=\"read-link\" href=\"%s%s\">Read the complete issue →</a></p></section>"
