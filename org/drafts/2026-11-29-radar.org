@@ -1,0 +1,12 @@
+#+TITLE: Issue 001 Research Radar — verification pending
+#+DRAFT: true
+
+Original citation targets did not survive copying. Claims below are transcribed from the supplied briefing, not independently verified.
+
+| Paper and evidence status | Why it matters |
+|---------------------------+----------------|
+| Cross-platform reproducibility of AlphaFold 3 · November 25 · Preprint | Changing TPU generations altered the highest-ranked structure in 18% of 300 predictions despite identical inputs and seeds, highlighting the scientific implications of floating-point reproducibility. |
+| KuroANN · November 24 · Preprint | Allocates SSD reads according to individual vector-search filter matches, reporting improvements of up to 34.5× and 9.10× against its evaluated PipeANN-Filter and Faiss baselines. |
+| Improved Sample Complexity of Robust Reinforcement Learning · November 25 · NeurIPS 2026 | Establishes tighter theoretical bounds on the amount of experience needed to learn policies that remain effective under uncertain environment dynamics. |
+| SeQLean · Newly listed on arXiv · Preprint | Uses the Lean theorem prover to establish SQL query equivalence under modeled database semantics and explicit assumptions. |
+| Coherent parity oscillations in coupled minimal Kitaev chains · November 25 · Nature | Demonstrates coherent manipulation of parity states in coupled quantum systems, contributing experimental foundations for future topologically protected qubits. |
