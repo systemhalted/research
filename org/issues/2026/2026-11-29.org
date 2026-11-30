@@ -1,0 +1,59 @@
+#+TITLE: Research Signal 001: Generalization, safety and simulation fidelity
+#+DESCRIPTION: Three papers on Bayesian prediction, Rust compiler performance and adaptive software testing.
+#+DATE: 2026-11-29
+
+* This week's signal
+The November 23–29 edition examines how computational choices affect generalization, memory safety and testing efficiency. Three studies offer different approaches: averaging over plausible models, proving when a runtime check is unnecessary, and predicting when a cheaper simulation is adequate.
+
+Evidence note: The linked original arXiv abstracts and submission records were checked. Conference acceptance is reported by the authors, not independently confirmed against proceedings. Full-text verification and human editorial review remain necessary before publication.
+
+* AI and Machine Learning: Understanding Double Descent through Universal Compression
+Jiaxuan Cheng and Addison Spiegel. November 25, 2026. Author-reported NeurIPS 2026 acceptance. [[https://arxiv.org/abs/2611.33759][Original manuscript]].
+
+** The question
+Why can test error rise sharply near the point at which a model fits its training data, then fall again as capacity increases?
+** What they did and found
+The authors analyze excess predictive loss using universal compression and compare maximum-likelihood prediction with approximate Bayesian ensembles. In their randomized ten-class label experiment, the SGD predictor's cross-entropy at the interpolation peak was about four times the ensemble's; the latter stayed near log(10).
+** Meaning and limitations
+Averaging across plausible predictors may reduce unwarranted confidence. This does not establish a universal explanation for double descent, and approximate posterior sampling introduces additional assumptions.
+** Should you read it?
+Yes, particularly for the connection between information theory and statistical generalization.
+
+* Computing Systems: Cross-Layer Characterization and AI-Assisted Diagnosis of C-to-Rust Performance
+Dalton Davis, Kunal Pai and Tapti Palit. November 24, 2026. Preprint. [[https://arxiv.org/abs/2611.33490][Original manuscript]].
+
+** The question
+Does the cost of memory safety explain performance differences between C and Rust?
+** What they did and found
+The study compares twelve benchmarks using source, compiler and hardware measurements. At least one Rust variant matched C within ten percent or ran faster in eight cases. An experimental LLVM optimization reduced selection-sort execution time relative to C from 2.95 to 1.00 and iterative merge-sort time from 1.43 to 0.91.
+** Meaning and limitations
+Runtime checks may inhibit downstream optimizations rather than dominate execution directly. These benchmark-specific findings do not establish language-wide performance parity or independently validate the AI-assisted diagnosis.
+** Should you read it?
+Yes. It links programming-language guarantees to actual processor execution.
+
+* Software Engineering: SimFusion
+Lev Sorokin, Berfin Dinler, Alessio Gambi and Andrea Stocco. November 25, 2026. Author-reported ICSE 2027 proceedings publication. [[https://arxiv.org/abs/2611.34202][Original manuscript]].
+
+** The question
+Can automated driving software discover more defects within a fixed simulation budget?
+** What they did and found
+The framework predicts agreement between inexpensive and detailed simulations to choose which runs to perform. Across two driving stacks, four simulators and three scenarios, it reportedly found 2.1 times as many high-fidelity-validated failures as high-fidelity-only testing while using 31 percent fewer high-fidelity simulations.
+** Meaning and limitations
+Simulation fidelity can itself become a testing optimization variable. Agreement between simulators does not demonstrate real-world safety; broader applicability requires evaluation.
+** Should you read it?
+Yes, especially for engineers designing layered integration tests.
+
+* Cross-paper patterns
+All three papers examine the cost of committing to a computational choice. Bayesian averaging is statistical, compiler check elimination relies on semantics, and simulator selection relies on empirical prediction. Their guarantees are not interchangeable.
+
+* Paper worth reading
+[[https://arxiv.org/abs/2611.33490][Cross-Layer Characterization and AI-Assisted Diagnosis of C-to-Rust Performance]] offers a concrete route into compiler optimization and memory safety.
+
+* Concept to revisit: guarded loop versioning
+An indexed loop can use a fast implementation when a pre-loop condition proves every access is within bounds. Otherwise, it uses the original checked implementation. Retaining that fallback preserves the timing of observable effects and panic behavior. Eliminating redundant checks therefore need not weaken safety.
+
+* Editorial note
+Science and mathematics coverage and the additional research radar are omitted in this draft because the candidate sources were not fully verified.
+
+* Feedback
+Which papers or streams were valuable, missing, too shallow or too detailed? Feedback informs future editions.
