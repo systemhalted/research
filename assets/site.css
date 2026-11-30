@@ -1,14 +1,41 @@
-html { color-scheme: light dark; }
-body { font: 1.05rem/1.65 system-ui, sans-serif; max-width: 76ch; margin: auto; padding: 1.5rem; overflow-wrap: anywhere; }
-header, footer { border-block-end: 1px solid currentColor; padding-block: 1rem; }
-footer { border-block-end: 0; border-block-start: 1px solid currentColor; margin-top: 3rem; font-size: .9rem; }
-h1, h2, h3 { line-height: 1.25; }
-a { color: inherit; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.disclosure { border-inline-start: 3px solid currentColor; padding: .75rem 1rem; font-size: .95rem; }
-.issues { list-style: none; padding: 0; }
-.issues li { border-block-end: 1px solid #888; padding-block: 1rem; }
-pre { overflow-x: auto; padding: 1rem; border: 1px solid #888; }
-img { max-width: 100%; height: auto; }
-table { display: block; overflow-x: auto; border-collapse: collapse; }
-td, th { padding: .4rem; border: 1px solid #888; }
+:root { color-scheme: light dark; --paper:#eceff4; --ink:#2e3440; --muted:#4c566a; --line:#b9c2d0; --panel:#e5e9f0; --accent:#365b78; }
+@media(prefers-color-scheme:dark) { :root { --paper:#2e3440; --ink:#eceff4; --muted:#d8dee9; --line:#616e88; --panel:#3b4252; --accent:#88c0d0; } }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width: 900px; padding:0 clamp(1rem,4vw,3rem); background:var(--paper); color:var(--ink); font:1.1rem/1.7 Georgia,serif; overflow-wrap:anywhere; }
+a { color:var(--accent); text-underline-offset:.2em; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.skip { position:absolute; top:-10rem; } .skip:focus { top:0; background:var(--paper); }
+.site-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; border-bottom:1px solid var(--line); padding:1rem 0; font: .85rem/1.5 system-ui,sans-serif; }
+.site-header nav { display:flex; flex-wrap:wrap; gap:.85rem; }
+.brand { font-weight:700; }
+.masthead { text-align:center; padding:2.5rem 0 2rem; border-bottom:3px double var(--line); }
+.masthead h1 { font-size:clamp(2.7rem,8vw,4.5rem); letter-spacing:-.045em; margin:.2em 0; }
+.tagline { font-style:italic; margin:.5rem 0; }
+.eyebrow,.stream,.muted,time { font: .78rem/1.5 system-ui,sans-serif; color:var(--muted); }
+.eyebrow { letter-spacing:.12em; font-weight:700; }
+.latest { padding:2rem 0; border-bottom:1px solid var(--line); }
+.latest h2,.edition h1 { font-size:clamp(1.9rem,5vw,3rem); margin:.35em 0; letter-spacing:-.025em; }
+h1,h2,h3,h4 { line-height:1.25; }
+.deck { color:var(--muted); font-size:1.2rem; }
+.highlights { list-style:none; counter-reset:paper; padding:0; }
+.highlights li { counter-increment:paper; display:grid; grid-template-columns:2.5rem 1fr; gap:.1rem .8rem; border-top:1px solid var(--line); padding:1rem 0; }
+.highlights li:before { content:counter(paper,decimal-leading-zero); grid-row:span 2; color:var(--muted); font: .85rem/1.6 system-ui,sans-serif; }
+.highlights strong { grid-column:2; font-size:1.15rem; }
+.stream { text-transform:uppercase; letter-spacing:.06em; }
+.read-link { font:600 .95rem system-ui,sans-serif; }
+.subscribe { background:var(--panel); padding:1.25rem; margin:2rem 0; }
+.subscribe h2 { margin-top:0; font-size:1.35rem; }
+.past { margin:2rem 0; }
+.edition { max-width:72ch; margin:2.5rem auto; }
+.edition-header { border-bottom:3px double var(--line); padding-bottom:1rem; }
+.disclosure { border-left:3px solid var(--accent); padding:.8rem 1rem; margin:1.5rem 0 2rem; background:var(--panel); font:.9rem/1.6 system-ui,sans-serif; }
+.article-body h2 { border-top:1px solid var(--line); padding-top:1.6rem; margin-top:2.5rem; font-size:1.75rem; }
+.article-body h3 { font:600 1rem/1.5 system-ui,sans-serif; margin-top:1.6rem; }
+.issues { list-style:none; padding:0; }
+.issues li { border-top:1px solid var(--line); padding:1rem 0; }
+.issues h2 { font-size:1.3rem; margin:.3em 0; }
+footer { border-top:1px solid var(--line); padding:1rem 0; margin-top:3rem; color:var(--muted); font:.85rem/1.5 system-ui,sans-serif; }
+pre { overflow-x:auto; padding:1rem; background:var(--panel); }
+img { max-width:100%; height:auto; }
+table { display:block; overflow-x:auto; border-collapse:collapse; }
+td,th { padding:.4rem; border:1px solid var(--line); }
