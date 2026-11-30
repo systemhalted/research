@@ -11,6 +11,7 @@ class Links(HTMLParser):
             if key not in ("href", "src") or not value:
                 continue
             url = urlsplit(value)
+            assert url.scheme != "file", (self.file, value)
             if url.scheme or url.netloc or not url.path or url.path == "/":
                 continue
             if url.path.startswith("/research/"):
