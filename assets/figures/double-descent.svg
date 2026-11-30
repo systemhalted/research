@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="title desc">
+<title id="title">Conceptual double descent</title><desc id="desc">Training loss falls to zero. Classical test loss falls then rises. Double descent test loss rises sharply near interpolation then falls again. No measured data.</desc>
+<rect width="720" height="410" rx="12" fill="#eceff4"/>
+<g font-family="system-ui,sans-serif" fill="#2e3440" font-size="16"><text x="360" y="30" text-anchor="middle" font-weight="bold">Double descent</text><path d="M75 52V310H675" fill="none" stroke="#2e3440" stroke-width="2"/><text x="375" y="337" text-anchor="middle">Model capacity</text><text transform="translate(25 180) rotate(-90)" text-anchor="middle">Loss (conceptual)</text><path d="M365 52V310" stroke="#616e88" stroke-dasharray="5 5"/><text x="365" y="47" text-anchor="middle" font-size="13">Interpolation threshold</text>
+<path d="M80 95 C150 190 220 230 275 190 S335 80 365 60 S410 230 490 245 S610 268 670 275" fill="none" stroke="#365b78" stroke-width="4"/>
+<path d="M80 95 Q210 325 340 140 T670 65" fill="none" stroke="#a34f4f" stroke-width="3" stroke-dasharray="9 5"/>
+<path d="M80 125 Q190 280 365 305 H670" fill="none" stroke="#477348" stroke-width="3"/>
+<path d="M75 365h30" stroke="#365b78" stroke-width="4"/><text x="112" y="370" font-size="14">Double descent</text><path d="M270 365h30" stroke="#a34f4f" stroke-width="3" stroke-dasharray="9 5"/><text x="307" y="370" font-size="14">Classical test loss</text><path d="M495 365h30" stroke="#477348" stroke-width="3"/><text x="532" y="370" font-size="14">Training loss</text><text x="360" y="397" text-anchor="middle" font-size="13">Illustrative curves only; not experimental data.</text></g></svg>
