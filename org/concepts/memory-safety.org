@@ -1,0 +1,11 @@
+#+TITLE: Memory safety
+#+ID: memory-safety
+#+DESCRIPTION: Valid memory access and object lifetimes.
+#+TOPICS: computing-systems
+#+RELATED_CONCEPTS: bounds-checking
+
+* Overview
+Memory safety prevents invalid memory accesses, such as use after free and out-of-bounds reads. Rust combines statically checked ownership and borrowing with runtime checks where necessary. Safe Rust relies on sound implementations of unsafe code beneath safe interfaces. Memory safety does not imply freedom from memory leaks, deadlocks or logic errors.
+
+* Further reading
+[[https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html][Reference documentation]]
