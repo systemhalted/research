@@ -1,0 +1,13 @@
+#+TITLE: Quantum-enhanced sensing with 500 photons via Fock-space confocal focusing
+#+ID: doi-10.1038-s41586-026-11353-2
+#+DATE: 2026-11-25
+#+AUTHORS: Ziyue Hua; Chuanlong Ma; Yilong Zhou; et al.
+#+SOURCE: https://www.nature.com/articles/s41586-026-11353-2
+#+EVIDENCE_STATUS: journal article; full-text verification pending
+#+STREAM: science-mathematics
+#+CONCEPTS: 
+#+ISSUES: 2026-11-29
+#+DOI: 10.1038/s41586-026-11353-2
+
+* Editorial context
+See the associated issue for the AI-generated analysis and its verification limitations. Metadata is transcribed from Issue 001; this record does not constitute independent full-text verification.
