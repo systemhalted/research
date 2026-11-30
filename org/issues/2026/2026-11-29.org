@@ -1,9 +1,9 @@
 #+TITLE: Research Signal 001: Generalization, safety and simulation fidelity
-#+DESCRIPTION: Three papers on Bayesian prediction, Rust compiler performance and adaptive software testing.
+#+DESCRIPTION: Four papers on Bayesian prediction, Rust compiler performance, adaptive software testing and quantum sensing.
 #+DATE: 2026-11-29
 
 * This week's signal
-The November 23–29 edition examines how computational choices affect generalization, memory safety and testing efficiency. Three studies offer different approaches: averaging over plausible models, proving when a runtime check is unnecessary, and predicting when a cheaper simulation is adequate.
+The November 23–29 edition examines how computational choices affect generalization, memory safety and testing efficiency. Four studies offer different approaches: averaging over plausible models, proving when a runtime check is unnecessary, predicting when a cheaper simulation is adequate, and engineering quantum probes for precision measurement.
 
 Evidence note: The linked original arXiv abstracts and submission records were checked. Conference acceptance is reported by the authors, not independently confirmed against proceedings. Full-text verification and human editorial review remain necessary before publication.
 
@@ -43,8 +43,29 @@ Simulation fidelity can itself become a testing optimization variable. Agreement
 ** Should you read it?
 Yes, especially for engineers designing layered integration tests.
 
+* Science and Mathematics: Quantum-enhanced sensing with 500 photons via Fock-space confocal focusing
+Ziyue Hua, Chuanlong Ma, Yilong Zhou et al. Published November 25, 2026, in Nature; peer-reviewed research article. [[https://www.nature.com/articles/s41586-026-11353-2][Original publication]].
+
+** The question
+Can researchers prepare and measure large nonclassical quantum states efficiently enough to improve displacement sensing beyond conventional quantum noise limits?
+
+** What they did
+Using a superconducting circuit, the team developed a Fock-space focusing protocol that converts between coherent states and narrow photon-number distributions. Its circuit depth is reported to remain constant as the target photon number grows.
+
+** What they found
+The authors report preparation of states with mean photon numbers reaching 500. Photon-number variance was reduced by 21.5 ± 1.1 dB relative to coherent states. Displacement measurements achieved a metrological gain of 19.20 ± 0.20 dB over the standard quantum limit.
+
+** What it means
+The advance concerns both preparing useful quantum probes and extracting information from them. It suggests a way to make large nonclassical states more practical for precise measurements.
+
+** Reasons to be skeptical
+The experiment uses a specific superconducting platform. Generalization to other sensors is a proposed direction, not a demonstrated result. This summary is based on the publisher's abstract and publication metadata; detailed experimental limitations require full-text review.
+
+** Should you read it?
+Yes, particularly for the connection between quantum state engineering and measurement precision.
+
 * Cross-paper patterns
-All three papers examine the cost of committing to a computational choice. Bayesian averaging is statistical, compiler check elimination relies on semantics, and simulator selection relies on empirical prediction. Their guarantees are not interchangeable.
+The first three papers examine the cost of committing to a computational choice. Bayesian averaging is statistical, compiler check elimination relies on semantics, and simulator selection relies on empirical prediction. Their guarantees are not interchangeable. The fourth study similarly changes the representation of a physical probe to improve measurement, but its quantum advantage is distinct from computational efficiency.
 
 * Paper worth reading
 [[https://arxiv.org/abs/2611.33490][Cross-Layer Characterization and AI-Assisted Diagnosis of C-to-Rust Performance]] offers a concrete route into compiler optimization and memory safety.
@@ -53,7 +74,7 @@ All three papers examine the cost of committing to a computational choice. Bayes
 An indexed loop can use a fast implementation when a pre-loop condition proves every access is within bounds. Otherwise, it uses the original checked implementation. Retaining that fallback preserves the timing of observable effects and panic behavior. Eliminating redundant checks therefore need not weaken safety.
 
 * Editorial note
-Science and mathematics coverage and the additional research radar are omitted in this draft because the candidate sources were not fully verified.
+Science and mathematics coverage was restored after verification against the Nature publication record. Additional research radar remains omitted because candidate sources were not fully verified.
 
 * Feedback
 Which papers or streams were valuable, missing, too shallow or too detailed? Feedback informs future editions.
