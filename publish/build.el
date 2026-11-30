@@ -97,7 +97,7 @@
   (with-temp-buffer
     (insert-file-contents file)
     (org-mode)
-    (let* ((kw (org-collect-keywords '("TITLE" "ID" "DESCRIPTION" "RELATED_CONCEPTS" "DRAFT")))
+    (let* ((kw (org-collect-keywords '("TITLE" "ID" "DESCRIPTION" "RELATED_CONCEPTS" "TOPICS" "DRAFT")))
            (id (cadr (assoc "ID" kw)))
            (title (cadr (assoc "TITLE" kw)))
            (desc (cadr (assoc "DESCRIPTION" kw))))
@@ -106,6 +106,7 @@
                      (string-match-p "\\`[a-z0-9]+\\(-[a-z0-9]+\\)*\\'" id))
           (error "Invalid concept metadata: %s" file))
         (list :id id :title title :description desc
+              :topics (split-string (or (cadr (assoc "TOPICS" kw)) "") "," t "[[:space:]]+")
               :related (split-string (or (cadr (assoc "RELATED_CONCEPTS" kw)) "") "," t "[[:space:]]+")
               :body (let ((org-export-use-babel nil)
                           (org-html-validation-link nil))
@@ -225,6 +226,53 @@
                                  (mapconcat (lambda (id) (format "<li><a href=\"/research/concepts/%s/\">%s</a></li>" id (rs-escape id))) (plist-get p :concepts) "")
                                  "</ul><h2>Featured in issues</h2>" (rs-list refs) "</article>")))))
   (rs-write out "papers/index.html" (rs-page "Research papers" (concat "<h1>Research papers</h1><p>Original publications and their editorial context.</p>" (rs-paper-list papers)))))
+(defconst rs-topics
+  '(("ai-ml" . "AI and Machine Learning")
+    ("computing-systems" . "Computing Systems")
+    ("software-engineering" . "Software Engineering")
+    ("science-mathematics" . "Science and Mathematics")))
+(defun rs-topic-concepts ()
+  (let ((dir (expand-file-name "org/concepts" rs-root)))
+    (sort (delq nil (mapcar #'rs-read-concept
+                           (when (file-directory-p dir)
+                             (directory-files-recursively dir "\\.org\\'"))))
+          (lambda (a b) (string< (plist-get a :title) (plist-get b :title))))))
+(defun rs-build-topics (out issues papers concepts)
+  (dolist (c concepts)
+    (dolist (topic (plist-get c :topics))
+      (unless (assoc topic rs-topics) (error "Unknown concept topic: %s" topic))))
+  (dolist (topic rs-topics)
+    (let* ((id (car topic))
+           (ps (cl-remove-if-not (lambda (p) (equal id (plist-get p :stream))) papers))
+           (cs (cl-remove-if-not (lambda (c) (member id (plist-get c :topics))) concepts))
+           (refs (cl-remove-if-not (lambda (i) (cl-some (lambda (p) (member (plist-get i :date) (plist-get p :issues))) ps)) issues)))
+      (rs-write out (concat "topics/" id "/index.html")
+                (rs-page (cdr topic)
+                         (concat "<h1>" (rs-escape (cdr topic)) "</h1><h2>Research papers</h2>" (rs-paper-list ps)
+                                 "<h2>Concepts</h2><ul>"
+                                 (mapconcat (lambda (c) (concat "<li>" (rs-concept-link c) "</li>")) cs "")
+                                 "</ul><h2>Associated issues</h2>" (rs-list refs))))))
+  (rs-write out "topics/index.html"
+            (rs-page "Topics"
+                     (concat "<h1>Topics</h1><p>Explore published paper records and concepts by research stream.</p><ul>"
+                             (mapconcat (lambda (topic) (format "<li><a href=\"/research/topics/%s/\">%s</a></li>" (car topic) (rs-escape (cdr topic)))) rs-topics "")
+                             "</ul>"))))
+(defun rs-search-entry (kind title route detail)
+  (concat "<li data-kind=\"" kind "\"><h2><a href=\"" rs-base route "\">" (rs-escape title)
+          "</a></h2><p>" (rs-escape detail) "</p></li>"))
+(defun rs-build-search (out issues papers concepts)
+  (rs-write out "search/index.html"
+            (rs-page "Search"
+                     (concat "<h1>Search Research Signal</h1><p>Search titles, descriptions, authors, identifiers and research streams. Full-text search is not yet supported.</p>"
+                             "<div id=\"search-controls\" hidden><label for=\"research-query\">Search terms</label> <input id=\"research-query\" type=\"search\" autocomplete=\"off\"> <label for=\"research-kind\">Type</label> <select id=\"research-kind\"><option value=\"all\">All</option><option value=\"issue\">Issues</option><option value=\"paper\">Papers</option><option value=\"concept\">Concepts</option><option value=\"topic\">Topics</option></select><p id=\"search-count\" role=\"status\" aria-live=\"polite\"></p></div>"
+                             "<ul id=\"research-results\" class=\"issues\">"
+                             (mapconcat (lambda (i) (rs-search-entry "issue" (plist-get i :title) (plist-get i :route) (concat (plist-get i :date) " · " (plist-get i :description)))) issues "")
+                             (mapconcat (lambda (p) (rs-search-entry "paper" (plist-get p :title)
+                                                  (concat "papers/" (plist-get p :id) "/")
+                                                  (mapconcat #'identity (delq nil (list (plist-get p :authors) (plist-get p :id) (plist-get p :doi) (plist-get p :date) (plist-get p :evidence_status) (cdr (assoc (plist-get p :stream) rs-topics)))) " · "))) papers "")
+                             (mapconcat (lambda (c) (rs-search-entry "concept" (plist-get c :title) (concat "concepts/" (plist-get c :id) "/") (concat (plist-get c :description) " · " (mapconcat #'identity (plist-get c :topics) ", ")))) concepts "")
+                             (mapconcat (lambda (topic) (rs-search-entry "topic" (cdr topic) (concat "topics/" (car topic) "/") "Research stream")) rs-topics "")
+                             "</ul><noscript><p>JavaScript is disabled. Browse the complete index above.</p></noscript><script defer src=\"/research/assets/search.js\"></script>"))))
 (defun rs-build ()
   (let* ((source (expand-file-name "org/issues" rs-root))
          (out (expand-file-name "_site" rs-root))
@@ -252,6 +300,9 @@
           (rs-write tmp "about/index.html" (rs-page "About" (concat "<p>" rs-disclosure "</p><p>Issues are selected for significance, learning value and evidence quality. Publication requires human review.</p><p><a href=\"https://github.com/systemhalted/research/blob/main/EDITORIAL.md\">Full editorial policy</a></p>")))
           (rs-build-concepts tmp issues papers)
           (rs-build-papers tmp issues papers)
+          (let ((concepts (rs-topic-concepts)))
+            (rs-build-topics tmp issues papers concepts)
+            (rs-build-search tmp issues papers concepts))
           (rs-write tmp "feed.xml" (rs-feed issues))
           (with-temp-buffer (insert-file-contents (expand-file-name "feed.xml" tmp)) (xml-parse-region (point-min) (point-max)))
           (copy-directory (expand-file-name "assets" rs-root) (expand-file-name "assets" tmp))

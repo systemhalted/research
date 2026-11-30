@@ -41,3 +41,34 @@ for file in root.rglob("*.html"):
     parser.feed(file.read_text())
     assert "AI-generated" in file.read_text(), file
 print("Site validation passed")
+
+# Every published content page must appear in the static search index.
+search = root / "search/index.html"
+assert search.is_file()
+class SearchEntries(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.routes = set()
+        self.kind = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "li":
+            self.kind = attrs.get("data-kind")
+        if tag == "a" and self.kind:
+            self.routes.add((self.kind, attrs["href"]))
+    def handle_endtag(self, tag):
+        if tag == "li":
+            self.kind = None
+parser = SearchEntries()
+parser.feed(search.read_text())
+expected = set()
+for kind, directory in (("paper", "papers"), ("concept", "concepts"), ("topic", "topics")):
+    assert (root / directory / "index.html").is_file()
+    for page in (root / directory).glob("*/index.html"):
+        expected.add((kind, "/research/" + page.parent.relative_to(root).as_posix() + "/"))
+for page in root.glob("[0-9][0-9][0-9][0-9]/*/*/index.html"):
+    expected.add(("issue", "/research/" + page.parent.relative_to(root).as_posix() + "/"))
+assert parser.routes == expected, (parser.routes - expected, expected - parser.routes)
+assert len([x for x in expected if x[0] == "topic"]) == 4
+assert (root / "assets/search.js").is_file()
+print("Topic and search index validation passed")
