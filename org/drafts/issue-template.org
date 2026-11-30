@@ -1,0 +1,25 @@
+#+TITLE: Research Signal — Issue NNN
+#+DESCRIPTION: Weekly academic research briefing.
+#+DATE: YYYY-MM-DD
+#+DRAFT: true
+
+* AI disclosure
+Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
+
+* This week's signal
+* Featured research
+** Paper title
+- Original source:
+- Evidence status:
+- Publication date:
+*** The question
+*** What they did
+*** What they found
+*** What it means
+*** Reasons to be skeptical
+*** Should you read it?
+* Research radar
+* Cross-paper patterns
+* Paper worth reading
+* Concept to revisit
+* Feedback
