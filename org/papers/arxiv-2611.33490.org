@@ -3,11 +3,15 @@
 #+DATE: 2026-11-24
 #+AUTHORS: Dalton Davis; Kunal Pai; Tapti Palit
 #+SOURCE: https://arxiv.org/abs/2611.33490
-#+EVIDENCE_STATUS: preprint
+#+EVIDENCE_STATUS: Preprint
 #+STREAM: computing-systems
 #+CONCEPTS: memory-safety, bounds-checking, guarded-loop-versioning
 #+ISSUES: 2026-11-29
 #+ARXIV: 2611.33490
 
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-11-29
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2611.33490
+
 * Editorial context
-See the associated issue for the AI-generated analysis and its verification limitations. Metadata is transcribed from Issue 001; this record does not constitute independent full-text verification.
+See the associated issue for the AI-generated analysis and its verification limitations. Title, authors, submission date, identifier and reported publication status checked against the original arXiv record. Full-text verification of the associated issue remains separate.
