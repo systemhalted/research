@@ -1,0 +1,11 @@
+#+TITLE: Bounds checking
+#+ID: bounds-checking
+#+DESCRIPTION: Checking whether an index belongs to an array or slice.
+#+TOPICS: computing-systems
+#+RELATED_CONCEPTS: memory-safety, guarded-loop-versioning
+
+* Overview
+For an array of length L, a valid zero-based index satisfies 0 ≤ i < L. Safe Rust indexing panics on an invalid index. A compiler can remove a check when analysis proves it redundant. The type usize alone does not prove the upper bound.
+
+* Further reading
+[[https://doc.rust-lang.org/book/ch03-02-data-types.html][Reference documentation]]
