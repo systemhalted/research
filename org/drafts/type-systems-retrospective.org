@@ -1,0 +1,38 @@
+#+TITLE: Research Signal Retrospective 001: Types, Safety and the Limits of Compile-Time Reasoning
+#+DRAFT: t
+#+DESCRIPTION: A learning-oriented retrospective connecting type systems, inference, soundness, ownership and compiler optimization.
+
+* Editorial provenance
+This is a newly authored synthesis inspired by earlier research discussions, not a recovered transcript. Prior discussion references: November 21 (type checking, inference, progress and preservation); November 28 (A Calculus for Borrowability); November 29 (Rust memory safety and performance). Exact earlier text and primary research metadata remain to be recovered. No publication date is assigned until review.
+
+* What is a type?
+A type describes a class of values and the operations permitted on them. A type system supplies rules for assigning types to expressions and deciding which combinations are admissible. Types can express more than representation: for example, a function signature describes input and output constraints.
+
+* Being typed versus being type safe
+A language may have types without preventing every operation that violates its type rules. Type safety concerns the guarantees provided by those rules and their enforcement, not merely the presence of type annotations. Static and dynamic checking describe when checks occur; neither alone establishes soundness.
+
+* Checking and inference
+Type checking asks whether a proposed typing is valid. Type inference asks whether suitable types can be derived from a program. For example, in Rust, let x = 42u32 assigns x a type without an explicit variable annotation. Inference is not the absence of static checking.
+
+* Soundness
+A common formulation uses progress and preservation. Progress says a well-typed closed term is a value or can take a step, subject to the modeled language's permitted outcomes. Preservation says a reduction preserves typing. Together these properties rule out certain stuck states; they do not guarantee termination, correctness of business logic, or absence of every runtime error.
+
+* Traits and logical reasoning
+Trait resolution can be viewed as solving obligations: a generic function requiring T: Display is usable only when the compiler can establish that obligation. This is an explanatory analogy to logical proof search, not a claim that Rust's solver implements an unrestricted theorem prover.
+
+* Ownership and borrowability
+Ownership and borrowing constrain access and lifetimes. Rust's safe interfaces rely on sound unsafe implementations. A Calculus for Borrowability was discussed previously; its formal model, reported issue counts and mechanized proof claims are withheld until the original paper is recovered and inspected.
+
+* Safety and performance
+Type safety and memory safety are related but distinct. A usize index does not prove that the index is within a slice. A sufficient condition such as n ≤ length(values) can establish bounds for a loop over 0..n. A compiler may exploit such reasoning to avoid redundant checks while preserving observable behavior. See [[/research/2026/11/29/][Research Signal 001]] for the prior discussion and [[/research/concepts/guarded-loop-versioning/][guarded loop versioning]].
+
+* Limits
+Type systems establish properties expressible in their rules. Tests, specifications, verification and runtime monitoring address other properties. No general type-safety claim establishes that software meets all user requirements.
+
+* Source recovery checklist
+- [ ] Recover exact August and October discussions and their paper links.
+- [ ] Recover complete November 21 and 28 discussions.
+- [ ] Inspect primary papers, verify metadata and all numerical findings.
+- [ ] Review newly authored explanations against authoritative references.
+- [ ] Add substantive concept records and verified paper records.
+- [ ] Assign actual publication date and promote only after editorial verification.
