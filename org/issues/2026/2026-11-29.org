@@ -400,3 +400,8 @@ This restoration preserves the supplied briefing excerpts. The original figures,
 
 * Feedback
 Which papers were useful, uninteresting, too shallow or too detailed? Are any streams missing or overrepresented? Feedback will shape future selections, particularly the balance between ML fundamentals, programming languages, systems and science.
+
+* Related reference articles
+- [[/research/concepts/memory-safety/][Memory safety]]
+- [[/research/concepts/bounds-checking/][Bounds checking]]
+- [[/research/concepts/guarded-loop-versioning/][Guarded loop versioning]]
