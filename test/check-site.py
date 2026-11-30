@@ -24,6 +24,9 @@ class Links(HTMLParser):
 
 assert (root / "index.html").is_file()
 assert (root / "about/index.html").is_file()
+assert (root / "archive/index.html").is_file()
+assert 'class="masthead"' in (root / "index.html").read_text()
+assert 'class="subscribe"' in (root / "index.html").read_text()
 ET.parse(root / "feed.xml")
 for file in root.rglob("*.html"):
     parser = Links()
