@@ -93,6 +93,56 @@
                                  (format-time-string "%a, %d %b %Y %H:%M:%S GMT" (plist-get i :time) t)
                                  (rs-escape (concat rs-disclosure " " (plist-get i :description))))))
                      issues "\n") "</channel></rss>"))
+(defun rs-read-concept (file)
+  (with-temp-buffer
+    (insert-file-contents file)
+    (org-mode)
+    (let* ((kw (org-collect-keywords '("TITLE" "ID" "DESCRIPTION" "RELATED_CONCEPTS" "DRAFT")))
+           (id (cadr (assoc "ID" kw)))
+           (title (cadr (assoc "TITLE" kw)))
+           (desc (cadr (assoc "DESCRIPTION" kw))))
+      (unless (assoc "DRAFT" kw)
+        (unless (and id title desc (not (string-empty-p title)) (not (string-empty-p desc))
+                     (string-match-p "\\`[a-z0-9]+\\(-[a-z0-9]+\\)*\\'" id))
+          (error "Invalid concept metadata: %s" file))
+        (list :id id :title title :description desc
+              :related (split-string (or (cadr (assoc "RELATED_CONCEPTS" kw)) "") "," t "[[:space:]]+")
+              :body (let ((org-export-use-babel nil)
+                          (org-html-validation-link nil))
+                      (org-export-as 'html nil nil t '(:with-toc nil :section-numbers nil))))))))
+(defun rs-concept-link (c)
+  (format "<a href=\"/research/concepts/%s/\">%s</a>" (plist-get c :id) (rs-escape (plist-get c :title))))
+(defun rs-build-concepts (out issues)
+  (let* ((dir (expand-file-name "org/concepts" rs-root))
+         (concepts (sort (delq nil (mapcar #'rs-read-concept
+                         (when (file-directory-p dir)
+                           (directory-files-recursively dir "\\.org\\'"))))
+                         (lambda (a b) (string< (plist-get a :title) (plist-get b :title)))))
+         (ids (make-hash-table :test 'equal)))
+    (dolist (c concepts)
+      (let ((id (plist-get c :id)))
+        (when (gethash id ids) (error "Duplicate concept: %s" id))
+        (puthash id c ids)))
+    (dolist (c concepts)
+      (let* ((id (plist-get c :id))
+             (related (mapcar (lambda (key) (or (gethash key ids) (error "Unknown concept: %s" key))) (plist-get c :related)))
+             (route (concat "concepts/" id "/"))
+             (refs (cl-remove-if-not
+                    (lambda (i) (string-match-p (regexp-quote (concat rs-base route)) (plist-get i :body))) issues)))
+        (rs-write out (concat route "index.html")
+                  (rs-page (plist-get c :title)
+                           (concat "<article class=\"edition\"><p class=\"eyebrow\">CONCEPT LIBRARY</p><h1>"
+                                   (rs-escape (plist-get c :title)) "</h1><p class=\"deck\">"
+                                   (rs-escape (plist-get c :description)) "</p><aside class=\"disclosure\">AI-generated reference article. Review linked sources.</aside>"
+                                   (plist-get c :body)
+                                   "<h2>Related concepts</h2><ul>"
+                                   (mapconcat (lambda (x) (concat "<li>" (rs-concept-link x) "</li>")) related "")
+                                   "</ul><h2>Referenced in issues</h2>" (rs-list refs) "</article>")))))
+    (rs-write out "concepts/index.html"
+              (rs-page "Concept library"
+                       (concat "<h1>Concept library</h1><p>Reusable foundations for understanding research.</p><ul class=\"issues\">"
+                               (mapconcat (lambda (c) (concat "<li><h2>" (rs-concept-link c) "</h2><p>" (rs-escape (plist-get c :description)) "</p></li>")) concepts "")
+                               "</ul>")))))
 (defun rs-build ()
   (let* ((source (expand-file-name "org/issues" rs-root))
          (out (expand-file-name "_site" rs-root))
@@ -117,6 +167,7 @@
           (rs-write tmp "index.html" (rs-page "Research Signal" (rs-home issues)))
           (rs-write tmp "archive/index.html" (rs-page "Archive" (rs-template "archive" (rs-list issues))))
           (rs-write tmp "about/index.html" (rs-page "About" (concat "<p>" rs-disclosure "</p><p>Issues are selected for significance, learning value and evidence quality. Publication requires human review.</p><p><a href=\"https://github.com/systemhalted/research/blob/main/EDITORIAL.md\">Full editorial policy</a></p>")))
+          (rs-build-concepts tmp issues)
           (rs-write tmp "feed.xml" (rs-feed issues))
           (with-temp-buffer (insert-file-contents (expand-file-name "feed.xml" tmp)) (xml-parse-region (point-min) (point-max)))
           (copy-directory (expand-file-name "assets" rs-root) (expand-file-name "assets" tmp))
