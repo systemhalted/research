@@ -14,3 +14,13 @@
           (should (equal (plist-get issue :route) "2020/01/02/"))
           (should (string-match-p "Example text" (plist-get issue :body))))
       (delete-file file))))
+
+(ert-deftest rs-paper-source-metadata-test ()
+  (let ((file (make-temp-file "paper" nil ".org"
+                              "#+TITLE: Example\n#+ID: arxiv-1234.56789\n#+DATE: 2020-01-02\n#+AUTHORS: Example Author\n#+SOURCE: https://arxiv.org/abs/1234.56789\n#+EVIDENCE_STATUS: preprint\n#+STREAM: computing-systems\n#+ISSUES: 2020-01-02\n#+VERIFICATION_STATUS: metadata-verified\n#+VERIFIED_ON: 2026-11-29\n#+VERIFICATION_SOURCE: https://arxiv.org/abs/1234.56789\n* Context\nExample.\n")))
+    (unwind-protect
+        (should (equal (plist-get (rs-read-paper file) :source) "https://arxiv.org/abs/1234.56789"))
+      (delete-file file))))
+(ert-deftest rs-local-link-test ()
+  (should (equal (rs-fix-local-links "<a href=\"file:///research/concepts/example/\">" 'html nil)
+                 "<a href=\"/research/concepts/example/\">")))
