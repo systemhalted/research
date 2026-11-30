@@ -13,9 +13,38 @@
   (let ((file (expand-file-name path root)))
     (make-directory (file-name-directory file) t)
     (with-temp-file file (insert content))))
+(defun rs-template (name &rest args)
+  (with-temp-buffer
+    (insert-file-contents (expand-file-name (concat "publish/templates/" name ".html") rs-root))
+    (apply #'format (buffer-string) args)))
 (defun rs-page (title body)
-  (format "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>%s | Research Signal</title><link rel=\"stylesheet\" href=\"/research/assets/site.css\"><link rel=\"alternate\" type=\"application/rss+xml\" title=\"Research Signal\" href=\"/research/feed.xml\"></head><body><header><nav aria-label=\"Main\"><a href=\"/\">SystemHalted</a> · <a href=\"/research/\">Research Signal</a> · <a href=\"/research/about/\">About</a> · <a href=\"/research/feed.xml\">RSS</a></nav></header><main><h1>%s</h1>%s</main><footer>AI-generated research analysis. <a href=\"/research/about/\">Editorial policy</a></footer></body></html>"
-          (rs-escape title) (rs-escape title) body))
+  (rs-template "base" (rs-escape title) body))
+(defun rs-highlights ()
+  (let (items)
+    (org-element-map (org-element-parse-buffer) 'headline
+      (lambda (h)
+        (when (= (org-element-property :level h) 1)
+          (let ((name (org-element-property :raw-value h)))
+            (when (string-match "\\`\\(AI and Machine Learning\\|AI & Machine Learning\\|Computing Systems\\|Software Engineering\\|Science & Mathematics\\|Science and Mathematics\\):[ ]*\\(.+\\)" name)
+              (push (cons (match-string 1 name) (match-string 2 name)) items))))))
+    (nreverse items)))
+(defun rs-home (issues)
+  (let* ((latest (car issues))
+         (feature
+          (if (not latest) "<section><h2>Latest issue</h2><p>No issues have been published yet.</p></section>"
+            (concat
+             (format "<section class=\"latest\"><p class=\"eyebrow\">LATEST ISSUE · <time>%s</time></p><h2>%s</h2><p class=\"deck\">%s</p>"
+                     (plist-get latest :date) (rs-escape (plist-get latest :title))
+                     (rs-escape (plist-get latest :description)))
+             (when (plist-get latest :highlights)
+               (concat "<h3>In this issue</h3><ol class=\"highlights\">"
+                       (mapconcat (lambda (item)
+                                    (format "<li><span class=\"stream\">%s</span><strong>%s</strong></li>"
+                                            (rs-escape (car item)) (rs-escape (cdr item))))
+                                  (plist-get latest :highlights) "") "</ol>"))
+             (format "<p><a class=\"read-link\" href=\"%s%s\">Read the complete issue →</a></p></section>"
+                     rs-base (plist-get latest :route))))))
+    (rs-template "home" feature (if (cdr issues) (rs-list (cdr issues)) "<p>Previous editions will appear here as the archive grows.</p>"))))
 (defun rs-read-issue (file)
   (with-temp-buffer
     (insert-file-contents file)
@@ -35,6 +64,7 @@
             (error "Invalid calendar date: %s" file))
           (unless (time-less-p (current-time) time)
             (list :title title :description desc :date date :time time
+                  :highlights (rs-highlights)
                   :route (concat (replace-regexp-in-string "-" "/" date) "/")
                   :body (let ((org-export-use-babel nil)
                               (org-export-with-broken-links nil)
@@ -76,9 +106,12 @@
               (puthash route t seen)
               (rs-write tmp (concat route "index.html")
                         (rs-page (plist-get i :title)
-                                 (concat "<p><time>" (plist-get i :date) "</time></p><aside class=\"disclosure\"><strong>AI disclosure:</strong> "
-                                         rs-disclosure "</aside>" (plist-get i :body))))))
-          (rs-write tmp "index.html" (rs-page "Research Signal" (concat "<p>Weekly academic research across computing, machine learning, software engineering and science.</p><aside class=\"disclosure\">" rs-disclosure "</aside><h2>Issues</h2>" (rs-list issues))))
+                                 (rs-template "issue" (plist-get i :date)
+                                              (rs-escape (plist-get i :title))
+                                              (rs-escape (plist-get i :description))
+                                              rs-disclosure (plist-get i :body))))))
+          (rs-write tmp "index.html" (rs-page "Research Signal" (rs-home issues)))
+          (rs-write tmp "archive/index.html" (rs-page "Archive" (rs-template "archive" (rs-list issues))))
           (rs-write tmp "about/index.html" (rs-page "About" (concat "<p>" rs-disclosure "</p><p>Issues are selected for significance, learning value and evidence quality. Publication requires human review.</p><p><a href=\"https://github.com/systemhalted/research/blob/main/EDITORIAL.md\">Full editorial policy</a></p>")))
           (rs-write tmp "feed.xml" (rs-feed issues))
           (with-temp-buffer (insert-file-contents (expand-file-name "feed.xml" tmp)) (xml-parse-region (point-min) (point-max)))
