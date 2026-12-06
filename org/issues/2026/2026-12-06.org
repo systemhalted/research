@@ -14,7 +14,7 @@ The best optimization may be a change in what we represent, rather than a faster
 | Software Engineering | Accessibility beyond page load | Preprint | Yes |
 | Science & Mathematics | Anomalous diffusion in a heavy-light atomic mixture | Nature Physics, peer reviewed | Yes |
 
-* 1. AI & Machine Learning: Do Bayesian algorithms need to rebuild their matrices after each observation?
+* AI & Machine Learning: Do Bayesian algorithms need to rebuild their matrices after each observation?
 [[https://arxiv.org/abs/2612.00246v1][It Cancels: O(r²) Cholesky Updates for Whitened Operators]]
 
 November 30, 2026 · Anupama Sridhar, Jack Shi, Ravi Deshpande, Jack Li, Michael Snyder, Alexander Johansen · Preprint; NeurIPS 2026 acceptance reported by authors (official acceptance record not independently accessible).
@@ -44,7 +44,7 @@ The strongest application results occur when matrix maintenance dominates runtim
 ** Should You Read It?
 Yes. Sections 3.1–3.2 and 5 are especially useful for connecting Bayesian learning, numerical stability and incremental computation.
 
-* 2. Computing Systems: Can a compiler reason about equal expressions across branches and loops?
+* Computing Systems: Can a compiler reason about equal expressions across branches and loops?
 [[https://arxiv.org/abs/2612.00698v1][Equality Saturation as an Abstract Interpretation]]
 
 December 1, 2026 · Russel Arbore, Alvin Cheung, Max Willsey · UC Berkeley · Preprint.
@@ -79,7 +79,7 @@ Synthetic programs and bounded rewrite effort do not establish scaling on large 
 ** Should You Read It?
 Yes. Sections 2–4 explain the conceptual contribution; section 6 provides concrete examples and evaluation.
 
-* 3. Software Engineering: A passing page-load audit does not describe the whole user journey
+* Software Engineering: A passing page-load audit does not describe the whole user journey
 [[https://arxiv.org/abs/2612.00612v1][What Load-Time Accessibility Checks Miss on Ad-Supported News Sites]]
 
 December 1, 2026 · Muhammad Hassnain · UC Davis · Preprint.
@@ -117,7 +117,7 @@ Automated checks cannot establish complete accessibility. This experiment did no
 ** Should You Read It?
 Yes. It offers a practical test-design lesson and a reminder that conformance claims should reflect the states actually examined.
 
-* 4. Science & Mathematics: When a random walk stops behaving like a random walk
+* Science & Mathematics: When a random walk stops behaving like a random walk
 [[https://www.nature.com/articles/s41567-026-03539-2][Anomalous diffusion and localization in a disorder-free atomic mixture]]
 
 December 2, 2026 · Stefano Finelli, Beatrice Restivo, Alessio Ciamei, Andreas Trenkwalder, Massimo Inguscio, Dmitry S. Petrov, Sergey E. Skipetrov, Matteo Zaccanti · Nature Physics · Peer reviewed.
