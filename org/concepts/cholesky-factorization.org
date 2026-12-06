@@ -1,0 +1,15 @@
+#+TITLE: Cholesky factorization
+#+ID: cholesky-factorization
+#+DESCRIPTION: Factor a symmetric positive-definite matrix into triangular factors for efficient numerical solves.
+#+TOPICS: ai-ml, science-mathematics
+
+* Overview
+A real symmetric positive-definite matrix G admits a factorization G=LL^T, with L lower triangular and positive diagonal. Rather than form an explicit inverse, numerical algorithms can solve systems with L and its transpose. This is useful for covariance matrices in Gaussian processes and curvature matrices in optimization.
+
+* Incremental updates
+Dense factorization of an r-by-r matrix has cubic arithmetic complexity. A positive rank-one change G+zz^T retains positive definiteness and can update L in quadratic work. The featured study extends incremental reasoning to a dense transformed operator L^{-1} M L^{-T}. It uses rotations and a correction to reuse the previously computed operator.
+
+Exact-arithmetic identities do not eliminate floating-point error. Conditioning, accumulated roundoff and downdate admissibility matter; periodic recomputation can be useful.
+
+* Further reading
+[[https://arxiv.org/html/2612.00246v1][It Cancels, sections 3 and 5]].
