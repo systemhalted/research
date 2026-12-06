@@ -1,0 +1,16 @@
+#+TITLE: Abstract interpretation
+#+ID: abstract-interpretation
+#+DESCRIPTION: Sound approximations of possible program states for static analysis.
+#+TOPICS: computing-systems, software-engineering
+#+RELATED_CONCEPTS: equality-saturation, bounds-checking
+
+* Overview
+Concrete execution explores individual states. Static analysis instead reasons about representations of sets of states. For example, an integer interval can summarize the possible values of a variable. Sound overapproximation must not discard a reachable concrete state, although it can include unreachable ones.
+
+* Example
+For exact integer arithmetic, adding one to any value in [0,10] yields a value in [1,11]. Joining branches in which x=0 and x=10 using a single interval yields [0,10]; precision is lost, but the description is conservative. A loop may require a fixpoint computation and a widening strategy to terminate analysis.
+
+Soundness is relative to a concrete semantics and the property of interest. Failure to prove a property does not establish that it is false.
+
+* Further reading
+[[https://arxiv.org/html/2612.00698v1][Equality Saturation as an Abstract Interpretation, sections 2–4 and Appendix A]].
