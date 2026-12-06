@@ -1,0 +1,18 @@
+#+TITLE: Anomalous diffusion and localization in a disorder-free atomic mixture
+#+ID: doi-10.1038-s41567-026-03539-2
+#+DATE: 2026-12-02
+#+AUTHORS: Stefano Finelli; Beatrice Restivo; Alessio Ciamei; Andreas Trenkwalder; Massimo Inguscio; Dmitry S. Petrov; Sergey E. Skipetrov; Matteo Zaccanti
+#+SOURCE: https://www.nature.com/articles/s41567-026-03539-2
+#+EVIDENCE_STATUS: Peer reviewed; Nature Physics
+#+STREAM: science-mathematics
+#+ISSUES: 2026-12-06
+#+DOI: 10.1038/s41567-026-03539-2
+#+ARXIV: 2601.13226
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-06
+#+VERIFICATION_SOURCE: https://www.nature.com/articles/s41567-026-03539-2
+
+* Editorial context
+The experiment investigates the transition from normal to anomalous diffusion in an ultracold mass-imbalanced gas. See figures 3–4 and discussion in the original journal article.
+
+Metadata and cited findings checked against the original source; results not independently replicated.
