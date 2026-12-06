@@ -1,0 +1,17 @@
+#+TITLE: What Load-Time Accessibility Checks Miss on Ad-Supported News Sites
+#+ID: arxiv-2612.00612
+#+DATE: 2026-12-01
+#+AUTHORS: Muhammad Hassnain
+#+SOURCE: https://arxiv.org/abs/2612.00612v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: software-engineering
+#+ISSUES: 2026-12-06
+#+ARXIV: 2612.00612
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-06
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.00612v1
+
+* Editorial context
+The study evaluates accessibility audits before and after browser interaction and with third-party services blocked. [[https://arxiv.org/html/2612.00612v1][Sections III–VI]] provide the methodology, results and limitations.
+
+Metadata and cited findings checked against the original source; results not independently replicated.
