@@ -1,0 +1,18 @@
+#+TITLE: It Cancels: O(r²) Cholesky Updates for Whitened Operators
+#+ID: arxiv-2612.00246
+#+DATE: 2026-11-30
+#+AUTHORS: Anupama Sridhar; Jack Shi; Ravi Deshpande; Jack Li; Michael Snyder; Alexander Johansen
+#+SOURCE: https://arxiv.org/abs/2612.00246v1
+#+EVIDENCE_STATUS: Preprint; author-reported NeurIPS 2026 acceptance
+#+STREAM: ai-ml
+#+CONCEPTS: cholesky-factorization
+#+ISSUES: 2026-12-06
+#+ARXIV: 2612.00246
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-06
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.00246v1
+
+* Editorial context
+The paper derives quadratic-work incremental updates to a dense whitened operator under low-rank changes. See sections 3–5 of [[https://arxiv.org/html/2612.00246v1][the manuscript]]. Official conference acceptance was not independently accessible.
+
+Metadata and cited findings checked against the original source; results not independently replicated.
