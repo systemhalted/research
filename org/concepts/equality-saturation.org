@@ -1,0 +1,16 @@
+#+TITLE: Equality saturation
+#+ID: equality-saturation
+#+DESCRIPTION: Represent equivalent expressions and explore rewrite alternatives before choosing an implementation.
+#+TOPICS: computing-systems, software-engineering
+#+RELATED_CONCEPTS: abstract-interpretation
+
+* Overview
+An e-graph groups equivalent expressions into classes and shares their subexpressions. Instead of erasing an old expression when rewriting it, equality saturation records new alternatives and merges equivalent classes. A cost model can then help select an expression to extract.
+
+For exact arithmetic, (a+b)+c and a+(b+c) represent the same value. This particular rewrite is not generally sound for floating-point arithmetic, where rounding depends on operation order.
+
+* Control flow
+An equality established by a branch condition is not necessarily valid everywhere. A flow-sensitive representation can retain information at the appropriate program location and combine it conservatively at control-flow joins. The featured paper formulates this as an abstract interpretation and implements it using versioned e-graphs.
+
+* Further reading
+[[https://arxiv.org/html/2612.00698v1][Equality Saturation as an Abstract Interpretation, sections 2–4]].

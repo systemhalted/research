@@ -1,0 +1,18 @@
+#+TITLE: Equality Saturation as an Abstract Interpretation
+#+ID: arxiv-2612.00698
+#+DATE: 2026-12-01
+#+AUTHORS: Russel Arbore; Alvin Cheung; Max Willsey
+#+SOURCE: https://arxiv.org/abs/2612.00698v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: computing-systems
+#+CONCEPTS: abstract-interpretation, equality-saturation
+#+ISSUES: 2026-12-06
+#+ARXIV: 2612.00698
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-06
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.00698v1
+
+* Editorial context
+The authors integrate equality reasoning with control-flow-sensitive analysis. [[https://arxiv.org/html/2612.00698v1][Sections 3–6 and Appendix A]] describe the domain, prototype and soundness results.
+
+Metadata and cited findings checked against the original source; results not independently replicated.
