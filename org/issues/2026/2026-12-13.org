@@ -1,0 +1,214 @@
+#+TITLE: Research Signal 003: When local correctness is not enough
+#+DESCRIPTION: Differentiable memory, production cloud elasticity, mutation testing of requirements and the history of a compact stellar binary.
+#+DATE: 2026-12-13
+
+* This week's signal
+December 7–13, 2026.
+
+A correct local decision is not necessarily enough to guarantee a correct global outcome. A neural controller can choose the right action most of the time while its memory deteriorates. A cloud scheduler can react quickly while its infrastructure is still starting. A test suite can pass while a requirement has little influence on the code. The present mass of a star may not uniquely identify its history.
+
+| Stream | Focus | Evidence | Read? |
+|--------+-------+----------+-------|
+| AI & Machine Learning | Differentiable stacks | Preprint | Yes |
+| Computing Systems | Cloud resource elasticity | Preprint; operator-reported deployment | Yes |
+| Software Engineering | Mutation testing specifications | Preprint; author lists ICSE 2027 | Yes |
+| Science & Mathematics | Brown dwarf binary history | Peer reviewed | Skim |
+
+* AI & Machine Learning: Can a neural network learn a stack that works on arbitrarily long inputs?
+[[https://arxiv.org/abs/2612.16736v1][Length Generalisation Failure in Differentiable Stacks]]
+
+December 10, 2026 · Bence Kaszás, Sandipan Roy and Michael Murray · University of Bath · Preprint.
+
+** The Question
+An ordinary stack can reverse a sequence of arbitrary length, provided it has enough memory. Why might a neural network equipped with a differentiable stack fail on longer sequences even after learning the right operations?
+
+** What They Did
+The authors study a soft stack in which a controller assigns weights to possible operations rather than selecting one discrete action. They express its state as the expectation of a randomized discrete stack with fixed action distributions. Tracking the location of a stored item then becomes a random-walk problem. They analyze the probability of returning that item to the top and train recurrent networks on reversal, bracket completion and stack manipulation.
+
+** What They Found
+For the analyzed stack, bounded action logits imply an upper bound on exact-token retrieval of order O(n^{-1/2}) after n steps. More generally, the bound depends on the cumulative variance of stack actions. For affine controllers, the experiments show similar accuracy curves across tasks as a function of this variance; errors emerge when the retrieval probability drops below one half. MLP controllers can fail earlier, indicating additional failure mechanisms.
+
+Evidence: [[https://arxiv.org/html/2612.16736v1][Sections 3–7; Theorem 6, Corollary 7, Figures 3–4]].
+
+** What It Means
+A conventional stack shifts items discretely. The soft version spreads an item's contribution over alternative locations. Repeated nearly-correct actions can therefore degrade precise addressing.
+
+#+begin_example
+Discrete:  push A, push B, pop -> A is at top
+Soft:      weighted push/pop at each step
+           -> A's mass can spread across depths
+#+end_example
+
+This is a structural learning problem rather than simply a shortage of training examples. A model that learns an algorithm over a relaxed data structure may not inherit the discrete algorithm's guarantees.
+
+** Reasons to Be Skeptical
+The mathematical result concerns recovery of a particular stored token, not a universal upper bound on output accuracy. The additional assumptions used to relate the two generally fail for trained controllers. The experiments use single-stack, deterministic tasks and filter for models following reference actions. Other memory architectures are not established to have this limitation.
+
+** Should You Read It?
+Yes. A useful bridge between neural architectures, automata, probability and algorithmic generalization.
+
+* Computing Systems: Why faster autoscaling is not always better
+[[https://arxiv.org/abs/2612.16813v1][FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud]]
+
+December 10, 2026 · Yuhao Lin and colleagues · Preprint; production evidence reported by the operators.
+
+** The Question
+How can a shared data-processing platform satisfy tenant resource commitments while avoiding idle capacity and the overhead of frequent provisioning?
+
+** What They Did
+FuxiElastic combines fair quota allocation, adaptive upper quotas, compute provisioning and recovery mechanisms that compensate for lost resources. A minimum instance lifetime prevents newly requested machines from being reclaimed before they can contribute useful work.
+
+** What They Found
+The authors report the following production measurements (Section 6.4).
+
+| Metric | Reported result |
+|--------+-----------------|
+| Instance acquisition success, before minimum lifetime | 93.95% |
+| Instance acquisition success, after minimum lifetime | 99.9% |
+| On-demand quota satisfaction across clusters | 99.5–100% |
+| Reserved-resource SLA | 99.99% |
+| Average scale-out latency | About 50 seconds, down from several minutes |
+
+Acquisition success measures resources successfully brought into schedulable service relative to requested resources. Quota satisfaction is not equivalent to API availability or job success. The paper also notes that shared storage bandwidth can limit scaling of shuffle-heavy workloads.
+
+Evidence: [[https://arxiv.org/html/2612.16813v1][Sections 5–7, particularly 6.4 and 7]].
+
+** What It Means
+A resource request must traverse provisioning and integration before it becomes useful. A reactive scale-in decision may undo work that the scale-out controller has not yet completed.
+
+#+begin_example
+Demand -> request -> provision -> integrate -> schedulable
+                          |
+                  avoid premature reclaim
+#+end_example
+
+For an event-streaming platform, a comparable hypothesis would be to align scaling policies with broker readiness, partition movement and storage/network limits. This is a proposed transfer of the lesson, not an experiment on Kafka.
+
+** Reasons to Be Skeptical
+The deployment is specific to Alibaba MaxCompute. The measurements are self-reported, not independent cloud benchmarks. A longer minimum lifetime may also increase idle costs for short bursts. Resource satisfaction is only one dimension of service quality.
+
+** Should You Read It?
+Yes. Sections 6–7 are especially useful for platform designers thinking about quota isolation, feedback delays and capacity bottlenecks.
+
+* Software Engineering: Do tests actually exercise the requirements given to coding agents?
+[[https://arxiv.org/abs/2612.16085v1][Rethinking Mutation Testing When the Natural Language Specification Is the Program]]
+
+December 10, 2026 · Jinhan Kim and Paolo Tonella · Università della Svizzera italiana · Preprint; ICSE 2027 listed by the author (official conference record not independently verified).
+
+** The Question
+If code is regenerated from a natural-language specification, a passing test suite may say little about whether the stated requirements actually govern the implementation. How can we measure that relationship?
+
+** What They Did
+SpecMut splits requirements into clauses, makes controlled changes to them, generates corresponding implementations and runs the tests. Test failures provide evidence linking a clause to a test. The authors separately diagnose surviving mutants, since a generator may ignore a changed requirement.
+
+** What They Found
+Across 207 reference-valid tasks from LiveCodeBench and HumanEval+, the authors report 1,930 clauses and 4,090 evaluable mutants; 1,562 mutants were killed. Mean specification coverage (SC) was 39.4%, while mean grounding ratio (GR) was 92.0%.
+
+| Metric | What it measures |
+|--------+------------------|
+| SC: 39.4% | Mean proportion of clauses with evidence from killed mutants |
+| GR: 92.0% | Mean proportion of tests linked to killed clause mutants |
+
+These measures have different denominators and are not complements. Many surviving mutants were not diagnosed as direct test deficiencies.
+
+Evidence: [[https://arxiv.org/html/2612.16085v1][Abstract and Sections III–VII]]; venue listing: [[https://jinhan.me/publications/][author's publication list]].
+
+** What It Means
+Consider an original illustrative requirement: reject a file whose checksum does not match. Mutate the requirement to accept a mismatching checksum, regenerate code, and run a test with corrupted data.
+
+| Result | Possible interpretation |
+|--------+-------------------------|
+| Test fails | Evidence that this requirement affects tested behavior |
+| Test passes; behavior changed | Missing or inadequate test |
+| Test passes; behavior unchanged | Generator ignored the edit, or other constraints preserved behavior |
+
+This suggests a way to investigate an AI-native SDLC: trace tests not merely to code coverage but to requirements that influence generated behavior. The example is pedagogical, not part of the evaluation.
+
+** Reasons to Be Skeptical
+Mutation sensitivity does not establish correctness or requirements completeness. The benchmark consists of isolated programming problems, not enterprise repositories. Clause decomposition and survivor diagnosis rely on model judgments. The reported SC and GR themselves are computed from test executions before survivor diagnosis.
+
+** Should You Read It?
+Yes. The distinction between weak tests and a generator that ignores requirements is especially relevant to specification-driven engineering.
+
+* Science & Mathematics: Was this brown dwarf already a brown dwarf when mass transfer began?
+[[https://www.nature.com/articles/s41550-026-03028-9][V3101 Cyg as a cataclysmic variable born with a brown dwarf donor]]
+
+December 11, 2026 · Sergio H. Ramírez and colleagues · Nature Astronomy · Peer reviewed.
+
+** The Question
+A compact binary can contain a substellar companion either because a once-normal star lost mass or because the companion was already a brown dwarf. Can the two histories be distinguished observationally?
+
+** What They Did
+The team analyzed ultraviolet Hubble spectra and archival brightness measurements. They combined white-dwarf atmosphere fitting with mass-ratio estimates and compared evolutionary tracks using MESA stellar models.
+
+** What They Found
+The estimated white-dwarf mass is 0.47 ± 0.01 solar masses. The adopted mass ratio is 0.088 ± 0.013, yielding an inferred companion mass of 0.041 ± 0.007 solar masses, below the hydrogen-burning boundary. The modeled history beginning with a brown dwarf fits the measured characteristics better than the ordinary mass-loss channel considered in the study.
+
+Evidence: [[https://www.nature.com/articles/s41550-026-03028-9][Abstract, Figure 2, Tables 1–2 and discussion]].
+
+** What It Means
+The present-day mass is not enough to identify the evolutionary path. The unusually low white-dwarf mass and the components' thermal properties supply additional constraints. This is an example of using a physical model to infer history from incomplete observations.
+
+** Reasons to Be Skeptical
+The origin is inferred, not directly observed. Model assumptions and mass-ratio uncertainty matter, and a single candidate does not establish how common this formation channel is. Such faint systems can be difficult to discover between outbursts.
+
+** Should You Read It?
+Skim. Read the introduction and evolutionary comparison for a clear example of testing competing physical histories.
+
+* Research Radar
+Abstract-level selection; all four are preprints.
+
+| Paper | Why it matters |
+|-------+----------------|
+| [[https://arxiv.org/abs/2612.15598v1][A-PIKS: Active Learning for Physics-Informed Kernel Methods]] (Dec 8) | Hubert Leroux, Luc Brogat-Motte, Joachim Bona-Pellissier and Lorenzo Rosasco study how differential-equation information can guide the choice of expensive function observations. |
+| [[https://arxiv.org/abs/2612.15770v1][Abstract Interpretation for Linear Temporal Logic Semantics]] (Dec 9) | Zayn Wang and Patrick Cousot extend abstract reasoning to temporal properties of execution traces. |
+| [[https://arxiv.org/abs/2612.17046v1][Self-Stabilizing Ranking and Leader Election with Distributed Dual Bases]] (Dec 10) | Henry Austin, Lukas Hintze, Yuichi Sudo and Sébastien Tixeuil study memory versus stabilization-time trade-offs under random pairwise interactions. |
+| [[https://arxiv.org/abs/2612.16696v1][NiCoRec: Numeric Inter-Model Consistency Recovery via Semantics-Preserving Planning]] (Dec 10) | Bowen Jiang, Weixing Zhang, Jialong Li and Anne Koziolek translate repair of inconsistent engineering models into numeric planning and validate returned plans. |
+
+* Pattern Forming: Local evidence and global guarantees
+| Paper | Local evidence | Global property at stake |
+|-------+----------------+--------------------------|
+| Differentiable stacks | Likely correct action | Reliable long-range retrieval |
+| FuxiElastic | Demand or quota signal | Useful, stable capacity |
+| SpecMut | Passing tests | Requirements that govern behavior |
+| V3101 Cyg | Present-day measurements | Evolutionary history |
+
+These studies do not prove a common theorem. They emphasize different forms of uncertainty: accumulated variance, delayed feedback, experimental sensitivity and inference about history. When choosing a metric, ask what property it actually establishes and what it leaves unresolved.
+
+* Paper Worth Reading
+[[https://arxiv.org/html/2612.16085v1][Rethinking Mutation Testing When the Natural Language Specification Is the Program]].
+
+Read Section III for the clause-to-test method and survivor diagnosis, Section V for results, and Section VII for validity threats. This paper gives a concrete way to evaluate claims about specification-first software engineering instead of taking test success as a proxy for requirements fidelity.
+
+* Concept to Revisit: Mutation testing
+Traditional mutation testing changes a program deliberately to see whether tests detect the change. A detected mutant is killed; an undetected mutant survives. Some mutants are equivalent to the original program, so survival is not always a test weakness.
+
+#+begin_src python
+def accept_file(expected, actual):
+    return expected == actual
+
+# Example mutant: always accept, ignoring the checksum.
+def accept_file_mutant(expected, actual):
+    return True
+
+assert not accept_file("abc", "xyz")
+#+end_src
+
+Running the same test against the mutant fails and kills it. SpecMut moves the mutation upstream, to requirements, introducing a second uncertainty: does the generator even reflect the requirement change?
+
+#+begin_example
+Requirement -> regenerate code -> execute tests
+      |
+  deliberate edit
+      v
+Mutated requirement -> regenerate code -> execute tests
+#+end_example
+
+This is a way to probe both the tests and the link between intent and implementation. See [[/research/concepts/mutation-testing/][Mutation testing]] for the reusable concept.
+
+* Editorial note
+Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
+
+Primary-source metadata and stated numerical results were checked on December 13, 2026. Experiments were not independently reproduced. The ICSE venue is listed by the author; independent conference confirmation was not obtained. The Nature Astronomy article was available through indexed journal text; direct page retrieval was unavailable. Radar summaries use original abstracts. All diagrams and examples are editorial illustrations.
+
+FEEDBACK: Which papers or streams were useful, uninteresting, too shallow, too detailed, missing or overrepresented?
