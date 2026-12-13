@@ -1,0 +1,18 @@
+#+TITLE: Rethinking Mutation Testing When the Natural Language Specification Is the Program
+#+ID: arxiv-2612.16085
+#+DATE: 2026-12-10
+#+AUTHORS: Jinhan Kim; Paolo Tonella
+#+SOURCE: https://arxiv.org/abs/2612.16085v1
+#+EVIDENCE_STATUS: Preprint; ICSE 2027 listed by author, conference acceptance not independently verified
+#+STREAM: software-engineering
+#+CONCEPTS: mutation-testing
+#+ISSUES: 2026-12-13
+#+ARXIV: 2612.16085
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-13
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.16085v1
+
+* Editorial context
+[[https://arxiv.org/html/2612.16085v1][Sections III–VII]] explain specification mutants, execution-derived coverage and survivor diagnosis. The author lists ICSE 2027 at [[https://jinhan.me/publications/][his publications page]]. No official conference record was independently verified.
+
+Metadata and cited findings checked against original-source text; results not independently replicated.
