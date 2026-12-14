@@ -1,0 +1,17 @@
+#+TITLE: Length Generalisation Failure in Differentiable Stacks
+#+ID: arxiv-2612.16736
+#+DATE: 2026-12-10
+#+AUTHORS: Bence Kaszás; Sandipan Roy; Michael Murray
+#+SOURCE: https://arxiv.org/abs/2612.16736v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: ai-ml
+#+ISSUES: 2026-12-13
+#+ARXIV: 2612.16736
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-13
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.16736v1
+
+* Editorial context
+Sections 3–7 of [[https://arxiv.org/html/2612.16736v1][the manuscript]] develop the randomized stack equivalence, retrieval bounds and controlled neural sequence experiments. The bound is for retrieval, not general prediction accuracy.
+
+Metadata and cited findings checked against original-source text; results not independently replicated.

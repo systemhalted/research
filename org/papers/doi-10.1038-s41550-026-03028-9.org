@@ -1,0 +1,17 @@
+#+TITLE: V3101 Cyg as a cataclysmic variable born with a brown dwarf donor
+#+ID: doi-10.1038-s41550-026-03028-9
+#+DATE: 2026-12-11
+#+AUTHORS: Sergio H. Ramírez; Boris T. Gänsicke; Snehalata Sahu; Diogo Belloni; Anna F. Pala; Detlev Koester; Odette Toloza; Felipe Lagos-Vilches
+#+SOURCE: https://www.nature.com/articles/s41550-026-03028-9
+#+EVIDENCE_STATUS: Peer reviewed; Nature Astronomy
+#+STREAM: science-mathematics
+#+ISSUES: 2026-12-13
+#+DOI: 10.1038/s41550-026-03028-9
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-13
+#+VERIFICATION_SOURCE: https://www.nature.com/articles/s41550-026-03028-9
+
+* Editorial context
+The journal article's abstract, spectral analysis (Figure 2 and Table 1), and evolutionary model comparison (Table 2) distinguish current donor mass from inferred formation history. The system is a candidate for the brown-dwarf-at-birth channel.
+
+Metadata and cited findings checked against original-source text; results not independently replicated.

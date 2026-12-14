@@ -1,0 +1,16 @@
+#+TITLE: Mutation testing
+#+ID: mutation-testing
+#+DESCRIPTION: Assess test sensitivity by introducing deliberate changes to code or specifications.
+#+TOPICS: software-engineering
+
+* Overview
+Mutation testing constructs small variations of a program and executes the test suite against them. A mutant is killed if a test detects its changed behavior; otherwise it survives. The mutation score commonly measures the proportion of eligible mutants killed. Equivalent mutants cannot be distinguished by any test under the modeled semantics; recognizing equivalence can be difficult.
+
+* Example
+A checksum validator normally rejects mismatches. A mutant that always returns true survives a suite that only checks valid files. A mismatch test kills that mutant. This probes sensitivity to one fault, not full correctness or adequacy for all possible faults.
+
+* Specification mutation
+When implementations are generated from natural-language requirements, editing a requirement and regenerating code introduces a new source of uncertainty. A surviving mutant could mean the tests miss a real behavior change, the generator ignores the changed requirement, or the edit is redundant. Distinguishing these explanations matters when deciding whether to strengthen tests, revise requirements or inspect the generation process.
+
+* Further reading
+[[https://arxiv.org/html/2612.16085v1][Rethinking Mutation Testing When the Natural Language Specification Is the Program, Sections II–VII]].

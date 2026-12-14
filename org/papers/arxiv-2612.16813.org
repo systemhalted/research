@@ -1,0 +1,17 @@
+#+TITLE: FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud
+#+ID: arxiv-2612.16813
+#+DATE: 2026-12-10
+#+AUTHORS: Yuhao Lin; Xianyang Zhao; Jiawei Shen; Zhi Li; Mingyan Shao; Xiduo Tian; Junqing Xiao; Pengyang Hou; Chao Li; Zhiguo Zhang; Junhua Wang; Xiaokai Zhou; James Cheng; Chuang Hu; Jiawei Jiang; Xiao Yan
+#+SOURCE: https://arxiv.org/abs/2612.16813v1
+#+EVIDENCE_STATUS: Preprint; author-reported production deployment
+#+STREAM: computing-systems
+#+ISSUES: 2026-12-13
+#+ARXIV: 2612.16813
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-13
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.16813v1
+
+* Editorial context
+[[https://arxiv.org/html/2612.16813v1][Sections 3–7]] describe quota management, elasticity, compensation and production metrics. The deployment results are reported by the system's authors, not an independent audit.
+
+Metadata and cited findings checked against original-source text; results not independently replicated.
