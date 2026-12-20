@@ -1,0 +1,17 @@
+#+TITLE: CAUSA: Tracing Uncertainty Requirements to Source Revisions in Multi-Model Architectures
+#+ID: arxiv-2612.28661
+#+DATE: 2026-12-17
+#+AUTHORS: Johannes Mäkelburg; Maribel Acosta
+#+SOURCE: https://arxiv.org/abs/2612.28661v1
+#+EVIDENCE_STATUS: Preprint; author-reported ICSA 2027 acceptance
+#+STREAM: software-engineering
+#+ISSUES: 2026-12-20
+#+ARXIV: 2612.28661
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-20
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.28661v1
+
+* Editorial context
+Sections IV–V and Table III of [[https://arxiv.org/html/2612.28661v1][the manuscript]] describe source-preserving uncertainty propagation and least revisions. Acceptance is stated in the manuscript but was not independently confirmed.
+
+Metadata and cited findings checked against accessible original-source text; results not independently replicated.

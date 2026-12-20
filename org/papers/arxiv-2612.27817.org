@@ -1,0 +1,18 @@
+#+TITLE: BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints
+#+ID: arxiv-2612.27817
+#+DATE: 2026-12-17
+#+AUTHORS: Nitin Mathai; Talia Q. Chen; David J. Wu; Vijay Chidambaram
+#+SOURCE: https://arxiv.org/abs/2612.27817v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: computing-systems
+#+CONCEPTS: private-information-retrieval
+#+ISSUES: 2026-12-20
+#+ARXIV: 2612.27817
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-20
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.27817v1
+
+* Editorial context
+Sections 3–5 and Appendix A of [[https://arxiv.org/html/2612.27817v1][the manuscript]] document cryptographic selection, CPU and distributed execution, and prototype measurements. Figure 4 reports scan bandwidth; the abstract and Section 5 report distributed latency and communication.
+
+Metadata and cited findings checked against accessible original-source text; results not independently replicated.
