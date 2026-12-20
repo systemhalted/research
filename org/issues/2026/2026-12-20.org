@@ -1,0 +1,211 @@
+#+TITLE: Research Signal 004: What the measurement leaves out
+#+DESCRIPTION: Research on deep anomaly detection, private database retrieval, uncertainty-aware software architecture and observing Earth as an exoplanet analogue.
+#+DATE: 2026-12-20
+
+* This week's signal
+December 14–20, 2026.
+
+A low training loss, a fast query, a satisfied architectural constraint and a bright planetary spectrum each tell us something different about a system. This week's selection examines the assumptions needed to turn these observations into useful conclusions.
+
+| Stream | Featured research | Evidence | Read? |
+|--------+-------------------+----------+-------|
+| AI & Machine Learning | Deep one-class classification | Preprint | Yes |
+| Computing Systems | Private information retrieval at scale | Preprint | Yes |
+| Software Engineering | Tracing architectural uncertainty | Preprint; author-reported ICSA 2027 acceptance | Yes |
+| Science & Mathematics | Earth's reflected spectrum | Nature; peer reviewed | Yes |
+
+* AI & Machine Learning: Why can training on normal examples make anomalies harder to detect?
+[[https://arxiv.org/abs/2612.29385v1][Understanding Deep One-Class Classification: A Training-Dynamics Viewpoint]]
+
+December 17, 2026 · Puyu Wang, Marcio Monteiro, Dennis Wagner, Junyu Zhou, Boris Ndjia Njike, Sophie Fellenz, Marius Kloft · RPTU Kaiserslautern-Landau and Catholic University of Eichstätt-Ingolstadt · Preprint.
+
+** The Question
+How does optimizing a neural representation using only normal examples affect unfamiliar inputs, including anomalies the network has never been trained to recognize?
+
+** What They Did
+The authors analyze a center-based anomaly detector using gradient descent. They approximate the evolving representation of an unseen input via the interaction between its parameter gradients and those of training inputs. They also analyze how labeled anomalies alter these updates.
+
+** What They Found
+Section 5 evaluates ten MNIST one-class tasks, with each digit designated normal in turn. The standard setup uses 1,000 normal training examples. The experiments support two explanations for missed anomalies: they may already be close to the normal center at initialization or be drawn toward it by training. Supervision with examples of anomalies can counteract both effects. The first-order approximation tracks early training better than later training.
+
+** What It Means
+A useful simplified objective is L = mean(||f(x) - c||²) for normal training inputs x. At inference, the anomaly score is the squared distance from c. The loss does not explicitly require an unseen attack, fraud pattern or infrastructure failure to remain far away from c.
+
+#+begin_example
+Illustrative representation space (not measured data):
+
+Before training:         After training:
+  normal N                 normal N'
+       \                      |
+        c       anomaly A     c A'
+                                |
+                         missed anomaly
+#+end_example
+
+This suggests an important observability lesson: fitting healthy service telemetry is not sufficient evidence that an anomaly detector distinguishes the failures that matter. Evaluate distinct failure classes, including held-out conditions, instead of using training loss as a proxy for detection quality.
+
+** Reasons to Be Skeptical
+The analysis assumes restricted gradient-descent and network conditions; it does not establish general results for adaptive optimizers, substantial feature learning or arbitrary production datasets. The direction of unseen-input displacement is not fully characterized theoretically.
+
+** Should You Read It?
+Yes. Sections 2–5 connect representation learning with optimization and generalization. Evidence: [[https://arxiv.org/html/2612.29385v1][Sections 3–7, Figures 3–6 and Appendix G]].
+
+* Computing Systems: Can a database answer a query without learning which record was requested?
+[[https://arxiv.org/abs/2612.27817v1][BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints]]
+
+December 17, 2026 · Nitin Mathai, Talia Q. Chen, David J. Wu, Vijay Chidambaram · UT Austin · Preprint.
+
+** The Question
+Encryption in transit protects a query from outsiders, but a conventional server still learns which key was requested. Can cryptographic retrieval conceal that key at multi-terabyte scale without independent, non-colluding operators or specialized accelerators?
+
+** What They Did
+BevoDB distributes encrypted retrieval over CPU workers. A compact database scan is followed by ciphertext packing and a balanced encrypted selection tree. Each worker reduces its result before the coordinator combines the encrypted partial results. The order of these stages limits memory traffic and expensive cryptographic work.
+
+#+begin_example
+Conceptual dataflow:
+             encrypted request
+                    |
+               coordinator
+             /      |      \
+         worker  worker  worker
+          scan    scan    scan
+          pack    pack    pack
+          fold    fold    fold
+             \      |      /
+             encrypted aggregate
+                    |
+               client decrypts
+#+end_example
+
+** What They Found
+| Author-reported measurement | Result |
+|-----------------------------+--------|
+| Database size / CPU servers | 16 TB / 32 |
+| End-to-end query latency | 952 ms |
+| Client-server communication | 914 KB |
+| Single-server scan bandwidth (512 GB) | 645 GB/s of measured 672 GB/s |
+
+These are prototype measurements, not an independently verified cloud SLA. Section 5.2 shows that holding shard size fixed while adding workers largely preserves query latency. Section 5.6 demonstrates private certificate-log lookups.
+
+** What It Means
+This paper is a useful cross-layer systems study. Encryption alone does not make the server work disappear; in this protocol, the complete logical search space still needs to be processed. The implementation shifts the dominant cost toward a hardware resource the system can exploit efficiently: aggregate memory bandwidth.
+
+An enterprise platform should distinguish confidentiality of stored records, confidentiality of the requested record and confidentiality of query timing. Each is a separate property.
+
+** Reasons to Be Skeptical
+The prototype aborts if a worker fails and does not implement recovery. Low client traffic does not imply low server cost. The results apply to the stated cryptographic assumptions and database layout, not arbitrary workloads or all metadata leakage.
+
+** Should You Read It?
+Yes. Read sections 2–5 for an unusually clear connection between privacy protocols, memory bandwidth, distributed execution and vectorization. Evidence: [[https://arxiv.org/html/2612.27817v1][Sections 3–5, especially Figures 4–5 and 9; Appendix A]].
+
+* Software Engineering: Which team should reduce uncertainty when an architectural requirement fails?
+[[https://arxiv.org/abs/2612.28661v1][CAUSA: Tracing Uncertainty Requirements to Source Revisions in Multi-Model Architectures]]
+
+December 17, 2026 · Johannes Mäkelburg and Maribel Acosta · Technical University of Munich · Preprint; ICSA 2027 acceptance reported by the authors, not independently confirmed in conference records.
+
+** The Question
+Architecture models often combine estimates from different teams. If a derived quantity varies more than permitted, can we identify which uncertain inputs need revision, and whether any allowable revision can satisfy the requirement?
+
+** What They Did
+CAUSA preserves the identity of uncertain sources as values propagate through related models. It checks requirements for inconsistencies, attributes violations and uses linear optimization to propose reductions in uncertainty. The analysis is exact for its declared affine model; nonlinear revisions are checked with renewed propagation.
+
+** What They Found
+| Evaluation (Section V, Table III) | Median sources reaching a violation | Median sufficient sources |
+|-----------------------------------+--------------------------------------+---------------------------|
+| Modeled systems | 5 | 2 |
+| AADL variant A | 6 | 3.5 |
+
+The study also finds all 223 injected rule defects in its 227-mutant experiment, with four controls passed. Eighteen library rule groups were found unattainable under their assigned tolerances.
+
+** What It Means
+Consider this original model of a synchronous request. Let the same uncertain service delay s occur twice, where s is in [4,6] ms. Let fixed overhead be 10 ms. Then total delay = 10 + 2s, in [18,22] ms. If total allowed variation is at most 2 ms, narrowing s to [4.5,5.5] ms satisfies the modeled requirement. This is a teaching example, not a measurement or a claim about CAUSA's evaluated systems.
+
+The lesson is to retain dependencies and ownership rather than treat every observed symptom as a separate problem. In real platform architecture, this could support discussions about latency budgets, integration dependencies or infrastructure capacity estimates. Tail latency and queueing are more complicated than this example; a bounded model is not a percentile SLO.
+
+** Reasons to Be Skeptical
+Many model coefficients and requirements were supplied by the investigators. Mathematical guarantees concern the declared model, not the physical implementation. The objective measures numerical reductions rather than the engineering cost of achieving them; there is no practicing-architect study.
+
+** Should You Read It?
+Yes. This is particularly useful for architecture reviews and cross-team accountability. Evidence: [[https://arxiv.org/html/2612.28661v1][Sections IV–V, Table III and threats to validity]].
+
+* Science & Mathematics: What would an observer infer about Earth from its unresolved reflected light?
+[[https://doi.org/10.1038/s41586-026-11395-6][Spectral observations of Earth as a habitable exoplanet analogue]]
+
+December 16, 2026 · A. A. Simon, T. D. Robinson, L. C. Mayorga, R. Garcia, D. N. DellaGiustina, D. R. Golish, S. D. Guzewich, H. H. Kaplan, M. C. Nolan, A. T. Polit, M. M. Westermann · Nature · Peer reviewed.
+
+** The Question
+A distant terrestrial planet is usually an unresolved point of light. Can observations of the known oceans and atmosphere of Earth help calibrate inferences made from similar reflected spectra of exoplanets?
+
+** What They Did
+During its 2025 Earth encounter, NASA's APEX spacecraft acquired spectra at phase angles from roughly 90° to 115°, using OVIRS, and compared spectral and imaging observations with scattering models.
+
+** What They Found
+The visible reflectance was better described by a model including preferential forward scattering than by ideal diffuse reflection. At crescent geometries the longer-wavelength continuum increased, particularly above 1,500 nm outside strong absorption bands; imaging supported an ocean-glint contribution. The spectrometer spans 400–4,300 nm.
+
+** What It Means
+Phase angle is the angle at the planet between the illuminating star and observer. At a small angle, the observer sees mostly the illuminated hemisphere; at large angles, a crescent. An ocean may reflect sunlight preferentially into certain directions, unlike an ideal diffuse reflector. Observing how the spectrum changes with geometry can help distinguish competing explanations of a distant planet's brightness.
+
+#+begin_example
+Conceptual geometry (not to scale):
+       observer
+          /
+         / phase angle
+     planet -------- star
+#+end_example
+
+** Reasons to Be Skeptical
+The most oblique spectral observations missed part of Earth's disk, and clouds, calibration and seasonal changes complicate interpretation. The study does not demonstrate ocean detection on an actual exoplanet or establish that a glint alone implies liquid water or life.
+
+** Should You Read It?
+Yes. The abstract, phase-curve comparison and discussion are accessible and directly connect optics with observational astronomy. Evidence: [[https://www.nature.com/articles/s41586-026-11395-6.pdf][Published manuscript, Figures 1–4 and discussion; extracted text inspected, figure screenshots unavailable]].
+
+* Research Radar
+| Paper and evidence status | Why it matters |
+|---------------------------+----------------|
+| [[https://arxiv.org/abs/2612.29437v1][Joint Discrete Diffusion]] · Dec 17 · Preprint; author-reported ICLR 2027 acceptance | Uses a conditional random field to model dependencies among tokens generated together in a diffusion step. |
+| [[https://arxiv.org/abs/2612.28755v1][FlowShard: Breaking Serialization Bottlenecks in GPU Graph-Based Search]] · Dec 17 · Preprint; author-reported HPCA 2027 acceptance | Distributes candidate management across GPU warp shards to address serial bottlenecks in approximate nearest-neighbor search. |
+| [[https://arxiv.org/abs/2612.29039v1][Stewarded Collaboration in Open Source Software Development]] · Dec 17 · Preprint / grant report | Examines how Wikimedia's downstream deployment decisions influence upstream MediaWiki collaboration. |
+| [[https://www.nature.com/articles/s41586-026-11367-w][Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H]] · Dec 16 · Nature; peer reviewed | Reports independent near-room-temperature superconducting transitions under extreme pressure, a result complemented by [[https://www.nature.com/articles/s41586-026-11438-y][Song et al.]] and [[https://www.nature.com/articles/s41586-026-11437-z][Wu et al.]], but not ambient-pressure superconductivity. |
+
+Radar entries were assessed at abstract level; conference acceptance claims are author-reported.
+
+* Pattern Forming: Distinguish the observable from the property of interest
+| Domain | Observable | Property sought |
+|--------+------------+-----------------|
+| Machine learning | Representation distance | Anomaly discrimination |
+| Databases | Query transcript | Confidentiality of the requested record |
+| Architecture | Modeled source ranges | Feasible uncertainty reduction |
+| Astronomy | Reflected spectrum | Surface and atmosphere composition |
+
+Each study asks what additional mathematical structure or physical evidence makes an inference meaningful. None supplies a universal theorem connecting the fields. The common practice is to identify the limits of a measurement or guarantee before applying it.
+
+* Paper Worth Reading
+[[https://arxiv.org/html/2612.27817v1][BevoDB]] is the strongest systems-learning choice this week.
+
+| Section | Learning objective |
+|---------+--------------------|
+| 2 | Privacy goals and communication/computation trade-offs |
+| 3 | Why scanning, packing and folding occur in that order |
+| 4 | Memory layout, vectorization, NUMA and distributed execution |
+| 5 | Interpret performance against bandwidth and cluster size |
+| Appendix A | Cryptographic correctness and security assumptions |
+
+* Concept to Revisit: Private information retrieval
+A private query conceals which record is being retrieved from the service operator. Transport encryption alone does not provide this property. A simple conceptual model uses an encrypted one-hot selection vector q. For database values d, the desired answer is the inner product sum(q_i * d_i). If q = [0,1,0] and d = [7,11,19], the answer is 11.
+
+#+begin_src python
+# Plaintext demonstration ONLY; not a PIR implementation.
+database = [7, 11, 19]
+selector = [0, 1, 0]
+answer = sum(q * d for q, d in zip(selector, database))
+assert answer == 11
+#+end_src
+
+In a cryptographic implementation, the server computes on encrypted selector values and the client decrypts the result. The challenge is to keep server computation, bandwidth, setup and ciphertext sizes practical. Not every homomorphic encryption scheme supports arbitrary computation, and this toy selection is not the full BevoPIR protocol. See [[/research/concepts/private-information-retrieval/][Private information retrieval]].
+
+* Editorial note
+Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
+
+Original metadata and cited numerical claims checked on December 20, 2026. Experiments not independently reproduced. The Nature article was checked via journal-indexed text and extracted publisher manuscript; direct HTML retrieval and PDF screenshots were unavailable. Acceptance of CAUSA and the two conference-labeled Radar preprints has not been independently confirmed. Discovery used current arXiv listings and Nature; the cs.PL and cs.DB weekly listings were inaccessible, so coverage is selective rather than exhaustive. Diagrams and examples are original conceptual illustrations, not experimental data.
+
+FEEDBACK: Which papers or streams were useful, uninteresting, too shallow, too detailed, missing or overrepresented?
