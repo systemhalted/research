@@ -1,0 +1,17 @@
+#+TITLE: Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots
+#+ID: arxiv-2612.41439
+#+DATE: 2026-12-24
+#+AUTHORS: Jonguk Cheon; Jeonghwa Heo; Seokjin Park; Yeonsoo Park; Gyeongrak Choe; H. Jin Kim; Youngseok Jang
+#+SOURCE: https://arxiv.org/abs/2612.41439v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: ai-ml
+#+ISSUES: 2026-12-27
+#+ARXIV: 2612.41439
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-27
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.41439v1
+
+* Editorial context
+Section 5.2, Table 5 contrasts time and activity information under familiar and shifted routines. https://arxiv.org/html/2612.41439v1
+
+Metadata and cited findings checked against accessible primary-source text; findings not independently reproduced.
