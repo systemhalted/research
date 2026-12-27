@@ -1,0 +1,18 @@
+#+TITLE: Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms
+#+ID: arxiv-2612.41440
+#+DATE: 2026-12-24
+#+AUTHORS: Mu-Xia Sun
+#+SOURCE: https://arxiv.org/abs/2612.41440v1
+#+EVIDENCE_STATUS: Preprint; theoretical algorithms
+#+STREAM: computing-systems
+#+CONCEPTS: minimum-cuts
+#+ISSUES: 2026-12-27
+#+ARXIV: 2612.41440
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-27
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.41440v1
+
+* Editorial context
+Theorems 1.1–1.2 state deterministic linear-time bounds under specified graph and arithmetic assumptions. https://arxiv.org/html/2612.41440v1
+
+Metadata and cited findings checked against accessible primary-source text; findings not independently reproduced.
