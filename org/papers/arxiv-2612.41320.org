@@ -3,7 +3,7 @@
 #+DATE: 2026-12-24
 #+AUTHORS: Lang Hong Nguyet Anh; Ho Viet Duc Luong
 #+SOURCE: https://arxiv.org/abs/2612.41320v1
-#+EVIDENCE_STATUS: Preprint
+#+EVIDENCE_STATUS: Preprint; author-reported Findings of AAMAS 2027 acceptance
 #+STREAM: software-engineering
 #+ISSUES: 2026-12-27
 #+ARXIV: 2612.41320
@@ -12,6 +12,6 @@
 #+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.41320v1
 
 * Editorial context
-Sections 3, 6 and 7 define the dual behavioral obligation, report recovery outcomes and describe limits. https://arxiv.org/html/2612.41320v1
+Sections 3, 6 and 7 define the dual behavioral obligation, distinguish invalid edits from evaluable behavioral outcomes, report recovery outcomes and describe limits. https://arxiv.org/html/2612.41320v1. The authors report acceptance to Findings of AAMAS 2027 in the [[https://arxiv.org/abs/2612.41320v1][arXiv record]]; conference records have not been independently verified.
 
 Metadata and cited findings checked against accessible primary-source text; findings not independently reproduced.
