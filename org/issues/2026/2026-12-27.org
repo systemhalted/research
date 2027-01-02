@@ -1,0 +1,156 @@
+#+TITLE: Research Signal 005: Context, recovery and collective structure
+#+DESCRIPTION: Robotics under changing routines, deterministic graph cuts, coding-agent recovery and quantum sensing with entangled molecules.
+#+DATE: 2026-12-27
+
+* This week's signal
+December 21–27, 2026. A recurring challenge is to retain the relationships that determine a system's behavior: activities behind changes in a room, connectivity between vertices, earlier successful software behavior, and correlations between quantum spins. These are distinct results, not a shared theorem.
+
+| Stream | Featured research | Evidence | Read? |
+|--------+-------------------+----------+-------|
+| AI & Machine Learning | Spatial histories in robotics | Preprint | Yes |
+| Computing Systems | Graph-cut algorithmic foundations | Preprint, theoretical | Yes |
+| Software Engineering | Recovery from regression-inducing patches | Preprint; author-reported Findings of AAMAS 2027 acceptance | Yes |
+| Science & Mathematics | Molecular spin squeezing | Nature, peer reviewed | Skim |
+
+* AI & Machine Learning: When a robot's routine changes
+[[https://arxiv.org/abs/2612.41439v1][Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots]]
+December 24, 2026. Jonguk Cheon, Jeonghwa Heo, Seokjin Park, Yeonsoo Park, Gyeongrak Choe, H. Jin Kim and Youngseok Jang. Preprint.
+
+** The Question
+Can a robot learn where objects are likely to be after human activities, even when familiar schedules change?
+
+** What They Did
+The authors assembled repeated real-world RGB-D, LiDAR and inertial observations across two rooms, 180 sessions and 362 tracked object instances, including persistent identities and activity labels. Benchmark tasks distinguish building a spatial history from using it to predict object changes and infer events.
+
+** What They Found
+The out-of-distribution (OOD) evaluation deliberately reassigned timestamps across session pairs associated with different events while retaining the actual observations and activity histories (Section 3.2 and Appendix C.2). This tests disrupted timing cues rather than autonomous adaptation to naturally occurring schedule changes. In that condition, the ST2 receptacle prediction accuracy on changed objects was as follows (Section 5.2, Table 5):
+| LLM baseline inputs | Accuracy |
+|---------------------+----------|
+| History | 47.7% |
+| History and time | 39.5% |
+| History, time and events | 79.9% |
+Within familiar routines, adding time raised the corresponding accuracy from 79.4% to 89.0%. These are author-reported benchmark scores, not deployed robot success rates.
+
+** What It Means
+A clock can be a useful proxy for activity, but a meeting postponed to the afternoon may invalidate a morning-based expectation. The task is to learn context that transfers when the schedule changes, not simply memorize frequent locations. This illustrates distribution shift in embodied learning.
+
+** Reasons to Be Skeptical
+Two rooms cannot establish broad generalization. The OOD condition is a controlled timestamp perturbation, and the event-conditioned experiment supplies activity annotations; recognizing changes in real schedules and activities autonomously is another problem. The authors report remaining difficulties in recovering events and locating moved objects.
+
+** Should You Read It?
+Yes. Sections 3 and 5.2 are useful for designing evaluations that separate sensing, memory and prediction. [[https://arxiv.org/html/2612.41439v1][Full paper]].
+
+* Computing Systems: Representing all the weakest graph separations
+[[https://arxiv.org/abs/2612.41440v1][Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms]]
+December 24, 2026. Mu-Xia Sun. Preprint; theoretical algorithms.
+
+** The Question
+Instead of finding one minimum cut in a network, can an algorithm efficiently represent every minimum cut and identify near-minimum separations?
+
+** What They Did
+The author develops a construction based on a constant number of circular vertex orders, contraction and sweeps, retaining the relationships needed to recover a labeled cactus representation. A cactus is a graph in which each edge belongs to at most one simple cycle.
+
+** What They Found
+Theorem 1.2 states deterministic O(m) time and space for computing the global minimum cut, counting distinct minimum cuts, and constructing a labeled cactus of size O(n). The associated index answers in O(1) time how many minimum cuts separate a given vertex pair. Theorem 1.1 also gives deterministic linear bounds (with a constant depending on g) for partitions induced by cuts up to g times the minimum, for fixed rational 1 <= g < 5/4.
+These are mathematical claims in the manuscript, not performance benchmarks.
+
+** What It Means
+A compact representation exposes alternative weak separations that one optimal answer hides. This is relevant to network resilience models, graph partitioning and infrastructure planning. It does not itself implement a distributed service or predict correlated physical failures.
+
+** Reasons to Be Skeptical
+The result assumes an undirected graph, nonnegative weights, positive minimum cut, and a stated arithmetic model. Linear time is not evidence of a small implementation constant or a faster real-world tool. The lengthy proofs have not been independently checked here.
+
+** Should You Read It?
+Yes, particularly Sections 1 and 2. This is algorithmic foundations rather than a systems deployment paper. [[https://arxiv.org/html/2612.41440v1][Full paper]].
+
+* Software Engineering: Is a partially successful patch easy to repair?
+[[https://arxiv.org/abs/2612.41320v1][Patch-Conditioned Regression Recovery from Partial Success in Coding Agents]]
+December 24, 2026. Lang Hong Nguyet Anh and Ho Viet Duc Luong. Preprint; author-reported acceptance to Findings of AAMAS 2027 (stated in the arXiv record, not independently confirmed in conference records).
+
+** The Question
+If an agent fixes the requested issue but introduces a regression, can it recover without losing the progress already made?
+
+** What They Did
+Repair-the-Repair reconstructs 67 verified intermediate repository states from 43 SWE-bench issues. Each starting state passes the target tests but breaks previously passing tests. The authors assess single-generation repairs under generic and explicit two-objective instructions.
+
+** What They Found
+Complete first-attempt recovery ranged from 11.9% to 23.9% across the evaluated settings (Section 6.1). Explicitly identifying both goals improved regression repair across model settings, but did not consistently improve simultaneous recovery. Different intermediate patches for the same issue could yield different outcomes.
+
+** What It Means
+Track two distinct obligations rather than one success flag. For recovery edits that can be applied and evaluated, the paper defines four behavioral outcomes:
+| Target fix preserved | Regression repaired | Outcome |
+|----------------------+---------------------+---------|
+| Yes | Yes | Complete recovery |
+| Yes | No | Regression remains |
+| No | Yes | Original progress lost |
+| No | No | Neither obligation met |
+
+The paper separately classifies edits that cannot be materialized or applied as invalid; these count as recovery failures but are not one of the four evaluable behavioral outcomes (Section 3).
+
+Original teaching example: an API patch correctly rejects expired tokens but inadvertently rejects valid tokens too. A follow-up patch must preserve the expiry check and restore valid access. Evaluate both independently before accepting the repair.
+
+** Reasons to Be Skeptical
+The curated set does not estimate the prevalence of agent regressions. The recovery protocol permits one generation without iterative test feedback, depends on test coverage, and uses differing edit interfaces; it cannot establish a controlled ranking across all models (Section 7).
+
+** Should You Read It?
+Yes. Sections 3, 6 and 7 offer a useful evaluation model for coding-agent resilience. [[https://arxiv.org/html/2612.41320v1][Full paper]].
+
+* Science & Mathematics: Using molecular correlations to improve precision
+[[https://www.nature.com/articles/s41586-026-11481-9][Creating spin-squeezed states of molecules trapped in optical tweezers]]
+December 23, 2026. Connor M. Holland, Callum L. Welsh, Yukai Lu, David Wellnitz, Xing-Yan Chen, Ana Maria Rey and Lawrence W. Cheuk. Nature; peer reviewed. Earlier preprint June 1, 2026.
+
+** The Question
+Can interacting polar molecules be prepared in collective quantum states that improve measurement precision beyond the independent-particle reference?
+
+** What They Did
+The experiment traps calcium monofluoride molecules in optical tweezers, using rotational levels as effective spins. Dipolar exchange and timed control pulses generate collective correlations. The researchers also transfer the prepared states into hyperfine levels for storage.
+
+** What They Found
+The published abstract reports metrological gains of up to 2.2 +/- 0.3 dB without measurement correction and up to 3.0 +/- 0.3 dB after correction. Enhancement persists for up to 100 ms in the storage configuration. The authors demonstrate sensing of uniform and spatially varying fields and report nonclassical correlations. The gains are not a claim of a universal improvement for arbitrary measurements.
+
+** What It Means
+Quantum correlations can be engineered as a resource, rather than treated only as a complication. For a variance-based gain, 3 dB corresponds approximately to halving the normalized variance, not doubling precision in every sense.
+
+** Reasons to Be Skeptical
+The corrected gain depends on the measurement-correction method. A controlled molecular array is not a field-ready precision instrument. The publisher's indexed abstract and author information were accessible, but direct full journal retrieval failed; no claims about uninspected experimental details are included. [[https://arxiv.org/abs/2606.02500][Earlier author preprint]] provides corroboration.
+
+** Should You Read It?
+Skim. The abstract and Figures 1–4 provide a route into quantum metrology; the original paper is linked above.
+
+* Research Radar
+| Paper | Why it matters |
+|-------+----------------|
+| [[https://www.nature.com/articles/s41586-026-11457-9][Large language model use distorts the scientific record with hallucinated citations]] (Zhao et al.; Nature, December 23, peer reviewed) | Finds fabricated citations persist in scientific literature despite editorial screening; an important motivation for primary-source verification. |
+| [[https://arxiv.org/abs/2612.41334v1][NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale]] (Xie et al.; December 24, preprint) | Proposes agent-assisted diagnosis of numerical differences when moving ML workloads across hardware and software stacks. |
+| [[https://arxiv.org/abs/2612.41291v1][3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements]] (Xiao et al.; December 24, preprint) | Evaluates whether agents preserve still-active requirements while adding or revising features over successive game builds. |
+Radar entries are assessed at abstract level.
+
+* Pattern Forming
+| Domain | Information that must be retained |
+|--------+----------------------------------|
+| Robotics | Human activity context beyond timestamps |
+| Graph algorithms | Alternative minimum separations |
+| Software repair | Previously achieved correct behavior |
+| Quantum sensing | Collective correlations |
+A useful research direction is to define what information survives a transformation and measure what happens when it is lost. The analogy is editorial, not a mathematical equivalence.
+
+* Paper Worth Reading
+[[https://arxiv.org/html/2612.41320v1][Patch-Conditioned Regression Recovery from Partial Success in Coding Agents]]. Read Section 3 for the behavioral state definition, Section 6 for recovery results, and Section 7 for limitations. Consider separating initial task success from recovery success in agent evaluations.
+
+* Concept to Revisit: Minimum cuts
+For an undirected weighted graph, a cut divides the vertices into two nonempty sets. Its weight is the sum of edges crossing between them. The global minimum cut minimizes this weight over all such divisions.
+
+Original conceptual example, with unit-weight edges:
+#+begin_example
+ A ---- B
+ |      |
+ D ---- C
+#+end_example
+A single vertex can be separated by cutting two edges. So can adjacent pairs such as {A,B} and {C,D}. The minimum cut weight is two, but there is more than one minimum cut. A cycle captures these alternatives without enumerating each partition. This helps explain why a compact cactus representation matters. See [[/research/concepts/minimum-cuts/][Minimum cuts]]. The example assumes independent edge weights as a mathematical cost, not real-world failure probabilities.
+
+* Editorial note
+Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
+
+Sources checked December 27, 2026. The three preprints' metadata and cited sections were inspected; results and proofs were not independently reproduced. The Nature paper's indexed original abstract and author information support the stated findings, with earlier author preprint corroboration; full journal retrieval was unavailable. Direct arXiv category listings were inaccessible, so discovery used targeted searches. Computing Systems is represented by graph algorithmic foundations rather than a deployed system. Publication review on January 1, 2027 clarified the controlled timestamp-reassignment protocol, the distinction between invalid and evaluable recovery edits, the author-reported AAMAS acceptance, and the maximum reported metrological gains.
+
+FEEDBACK: Which papers or streams were useful, uninteresting, too shallow, too detailed, missing or overrepresented?

@@ -1,0 +1,19 @@
+#+TITLE: Minimum cuts
+#+ID: minimum-cuts
+#+DESCRIPTION: Partition a weighted graph by minimizing the total weight of edges crossing the partition.
+#+TOPICS: computing-systems, science-mathematics
+
+* Definition
+For an undirected weighted graph, a cut partitions vertices into two nonempty sets. Its weight is the sum of weights of crossing edges. The global minimum cut is the lightest such partition, unlike an s-t cut which must separate designated vertices.
+
+* Example
+A cycle A-B-C-D-A with unit edge weights has minimum cut weight two. Separating one vertex or two adjacent vertices costs two. Multiple optimal separations may therefore exist.
+
+* Representation
+A labeled cactus encodes all global minimum cuts by its bridges and pairs of edges on a cycle, with labels mapping original vertices to cactus vertices. This is a compact way to preserve alternative optimal separations. A cactus graph has at most one simple cycle containing each edge.
+
+* Limits
+Graph weights must model a meaningful cost. A graph cut is not itself an estimate of outage probability; correlated failures, directed dependencies and capacity constraints may require different models.
+
+* Further reading
+[[https://arxiv.org/html/2612.41440v1][Sun, Near-Minimum Cuts and Minimum Cuts in Weighted Graphs, Section 1 and Theorem 1.2]].

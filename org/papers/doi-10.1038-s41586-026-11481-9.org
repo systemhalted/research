@@ -1,0 +1,17 @@
+#+TITLE: Creating spin-squeezed states of molecules trapped in optical tweezers
+#+ID: doi-10.1038-s41586-026-11481-9
+#+DATE: 2026-12-23
+#+AUTHORS: Connor M. Holland; Callum L. Welsh; Yukai Lu; David Wellnitz; Xing-Yan Chen; Ana Maria Rey; Lawrence W. Cheuk
+#+SOURCE: https://www.nature.com/articles/s41586-026-11481-9
+#+EVIDENCE_STATUS: Peer reviewed; Nature
+#+STREAM: science-mathematics
+#+ISSUES: 2026-12-27
+#+DOI: 10.1038/s41586-026-11481-9
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-27
+#+VERIFICATION_SOURCE: https://www.nature.com/articles/s41586-026-11481-9
+
+* Editorial context
+Publisher abstract and author information verify metadata, the maximum reported metrological gains, and storage duration. Direct full text unavailable; corroborated by https://arxiv.org/abs/2606.02500.
+
+Metadata and cited findings checked against accessible primary-source text; findings not independently reproduced.
