@@ -12,6 +12,6 @@
 #+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.28661v1
 
 * Editorial context
-Sections IV–V and Table III of [[https://arxiv.org/html/2612.28661v1][the manuscript]] describe source-preserving uncertainty propagation and least revisions. Acceptance is stated in the manuscript but was not independently confirmed.
+The [[https://arxiv.org/abs/2612.28661v1][original abstract]] describes source-preserving uncertainty propagation, least revisions, detection of injected rule defects, and 18 rule groups certified unattainable. The authors report ICSA 2027 acceptance, which has not been independently confirmed in conference records.
 
-Metadata and cited findings checked against accessible original-source text; results not independently replicated.
+Publication review on January 1, 2027 could not retrieve the full [[https://arxiv.org/html/2612.28661v1][manuscript]], so detailed Table III results and mutation counts are not reported. The retained findings are supported by the accessible original abstract; results were not independently replicated.
