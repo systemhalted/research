@@ -1,0 +1,17 @@
+#+TITLE: Understanding Deep One-Class Classification: A Training-Dynamics Viewpoint
+#+ID: arxiv-2612.29385
+#+DATE: 2026-12-17
+#+AUTHORS: Puyu Wang; Marcio Monteiro; Dennis Wagner; Junyu Zhou; Boris Ndjia Njike; Sophie Fellenz; Marius Kloft
+#+SOURCE: https://arxiv.org/abs/2612.29385v1
+#+EVIDENCE_STATUS: Preprint
+#+STREAM: ai-ml
+#+ISSUES: 2026-12-20
+#+ARXIV: 2612.29385
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-20
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.29385v1
+
+* Editorial context
+Sections 3–7, Figures 3–6 and Appendix G of [[https://arxiv.org/html/2612.29385v1][the manuscript]] analyze representation movement, initialization and anomaly supervision. The results apply to the modeled training regime.
+
+Metadata and cited findings checked against accessible original-source text; results not independently replicated.

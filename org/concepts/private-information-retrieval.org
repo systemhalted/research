@@ -1,0 +1,25 @@
+#+TITLE: Private information retrieval
+#+ID: private-information-retrieval
+#+DESCRIPTION: Retrieve a database record without disclosing its identity to the database operator under stated privacy assumptions.
+#+TOPICS: computing-systems
+
+* Overview
+A private information retrieval (PIR) protocol aims to let a client recover a record while concealing the selected index from the server. TLS protects traffic against external observers but normally lets the endpoint read the query. PIR instead changes the endpoint's view of the selection itself. The exact guarantee depends on the cryptographic assumptions and adversary model.
+
+* A conceptual example
+An encrypted selector can represent a one-hot vector. In plaintext, selecting the second record is a dot product:
+
+#+begin_src python
+database = [7, 11, 19]
+selector = [0, 1, 0]
+answer = sum(q * d for q, d in zip(selector, database))
+assert answer == 11
+#+end_src
+
+This example is not private: it only illustrates the arithmetic. With suitable homomorphic encryption, a server can compute the linear combination on encrypted selector values, and the client can decrypt the result. Encryption must hide which position contains the one; the server must not learn the index through data-dependent access patterns. Practical protocols reduce bandwidth, computation and setup costs using more sophisticated encodings.
+
+* Systems implications
+A small query response does not imply a small amount of server work. BevoDB exploits full-shard scans, CPU memory bandwidth, and encrypted aggregation rather than revealing the requested shard. Alternative PIR designs may make different setup or trust assumptions. PIR does not automatically hide timing, client identity, or unrelated metadata; it is not a substitute for authorization or availability guarantees.
+
+* Further reading
+[[https://arxiv.org/html/2612.27817v1][BevoDB, Sections 2–5 and Appendix A]].

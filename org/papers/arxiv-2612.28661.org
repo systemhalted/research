@@ -1,0 +1,17 @@
+#+TITLE: CAUSA: Tracing Uncertainty Requirements to Source Revisions in Multi-Model Architectures
+#+ID: arxiv-2612.28661
+#+DATE: 2026-12-17
+#+AUTHORS: Johannes Mäkelburg; Maribel Acosta
+#+SOURCE: https://arxiv.org/abs/2612.28661v1
+#+EVIDENCE_STATUS: Preprint; author-reported ICSA 2027 acceptance
+#+STREAM: software-engineering
+#+ISSUES: 2026-12-20
+#+ARXIV: 2612.28661
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-20
+#+VERIFICATION_SOURCE: https://arxiv.org/abs/2612.28661v1
+
+* Editorial context
+The [[https://arxiv.org/abs/2612.28661v1][original abstract]] describes source-preserving uncertainty propagation, least revisions, detection of injected rule defects, and 18 rule groups certified unattainable. The authors report ICSA 2027 acceptance, which has not been independently confirmed in conference records.
+
+Publication review on January 1, 2027 could not retrieve the full [[https://arxiv.org/html/2612.28661v1][manuscript]], so detailed Table III results and mutation counts are not reported. The retained findings are supported by the accessible original abstract; results were not independently replicated.

@@ -1,0 +1,17 @@
+#+TITLE: Spectral observations of Earth as a habitable exoplanet analogue
+#+ID: doi-10.1038-s41586-026-11395-6
+#+DATE: 2026-12-16
+#+AUTHORS: A. A. Simon; T. D. Robinson; L. C. Mayorga; R. Garcia; D. N. DellaGiustina; D. R. Golish; S. D. Guzewich; H. H. Kaplan; M. C. Nolan; A. T. Polit; M. M. Westermann
+#+SOURCE: https://www.nature.com/articles/s41586-026-11395-6
+#+EVIDENCE_STATUS: Peer reviewed; Nature
+#+STREAM: science-mathematics
+#+ISSUES: 2026-12-20
+#+DOI: 10.1038/s41586-026-11395-6
+#+VERIFICATION_STATUS: metadata-verified
+#+VERIFIED_ON: 2026-12-20
+#+VERIFICATION_SOURCE: https://www.nature.com/articles/s41586-026-11395-6
+
+* Editorial context
+The journal metadata and [[https://www.nature.com/articles/s41586-026-11395-6.pdf][publisher manuscript text]], especially Figures 1–4 discussion, describe high-phase-angle spectra and imaging evidence for ocean glint. Direct HTML and figure screenshots were unavailable; the summary relies on accessible extracted text.
+
+Metadata and cited findings checked against accessible original-source text; results not independently replicated.
