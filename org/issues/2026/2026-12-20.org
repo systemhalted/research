@@ -85,7 +85,7 @@ Conceptual dataflow:
 | Client-server communication | 914 KB |
 | Single-server scan bandwidth (512 GB) | 645 GB/s of measured 672 GB/s |
 
-These are prototype measurements, not an independently verified cloud SLA. Section 5.2 shows that holding shard size fixed while adding workers largely preserves query latency. Section 5.6 demonstrates private certificate-log lookups.
+These are prototype measurements, not an independently verified cloud SLA. Each worker server had 192 vCPUs and 768 GB of memory. The paper reports storage and communication sizes using binary units (1 KB = 1,024 bytes); its scan-bandwidth labels are retained as reported. Section 5.2 shows that holding shard size fixed while adding workers largely preserves query latency. Section 5.6 demonstrates private certificate-log lookups.
 
 ** What It Means
 This paper is a useful cross-layer systems study. Encryption alone does not make the server work disappear; in this protocol, the complete logical search space still needs to be processed. The implementation shifts the dominant cost toward a hardware resource the system can exploit efficiently: aggregate memory bandwidth.
@@ -110,23 +110,18 @@ Architecture models often combine estimates from different teams. If a derived q
 CAUSA preserves the identity of uncertain sources as values propagate through related models. It checks requirements for inconsistencies, attributes violations and uses linear optimization to propose reductions in uncertainty. The analysis is exact for its declared affine model; nonlinear revisions are checked with renewed propagation.
 
 ** What They Found
-| Evaluation (Section V, Table III) | Median sources reaching a violation | Median sufficient sources |
-|-----------------------------------+--------------------------------------+---------------------------|
-| Modeled systems | 5 | 2 |
-| AADL variant A | 6 | 3.5 |
-
-The study also finds all 223 injected rule defects in its 227-mutant experiment, with four controls passed. Eighteen library rule groups were found unattainable under their assigned tolerances.
+The authors report that the audit detected all injected rule defects. For the modeled cyber-physical systems and AADL rules, fewer uncertainty sources needed adjustment than impact analysis had identified as reaching the violations. Eighteen groups of library rules could not be satisfied within the assigned tolerance classes. These findings are supported by the original [[https://arxiv.org/abs/2612.28661v1][abstract]]. Detailed medians and mutant counts are omitted because the full manuscript could not be retrieved during the publication review.
 
 ** What It Means
-Consider this original model of a synchronous request. Let the same uncertain service delay s occur twice, where s is in [4,6] ms. Let fixed overhead be 10 ms. Then total delay = 10 + 2s, in [18,22] ms. If total allowed variation is at most 2 ms, narrowing s to [4.5,5.5] ms satisfies the modeled requirement. This is a teaching example, not a measurement or a claim about CAUSA's evaluated systems.
+Consider this original model of a synchronous request. Let the same uncertain service delay s occur twice, where s is in [4,6] ms. Let fixed overhead be 10 ms. Then total delay = 10 + 2s, in [18,22] ms. If the allowed full interval width (maximum minus minimum, not radius) is at most 2 ms, narrowing s to [4.5,5.5] ms gives a total delay in [19,21] ms and satisfies the modeled requirement. This is a teaching example, not a measurement or a claim about CAUSA's evaluated systems.
 
 The lesson is to retain dependencies and ownership rather than treat every observed symptom as a separate problem. In real platform architecture, this could support discussions about latency budgets, integration dependencies or infrastructure capacity estimates. Tail latency and queueing are more complicated than this example; a bounded model is not a percentile SLO.
 
 ** Reasons to Be Skeptical
-Many model coefficients and requirements were supplied by the investigators. Mathematical guarantees concern the declared model, not the physical implementation. The objective measures numerical reductions rather than the engineering cost of achieving them; there is no practicing-architect study.
+The evaluation includes researcher-modeled systems as well as existing architecture models. Mathematical guarantees concern the declared model, not the physical implementation. The objective concerns permitted numerical reductions; translating these into engineering cost or organizational effort requires additional evidence.
 
 ** Should You Read It?
-Yes. This is particularly useful for architecture reviews and cross-team accountability. Evidence: [[https://arxiv.org/html/2612.28661v1][Sections IV–V, Table III and threats to validity]].
+Yes. This is particularly useful for architecture reviews and cross-team accountability. Start with the [[https://arxiv.org/abs/2612.28661v1][original abstract]]; Sections IV–V of the [[https://arxiv.org/html/2612.28661v1][manuscript]] are the recommended next steps when full text is accessible.
 
 * Science & Mathematics: What would an observer infer about Earth from its unresolved reflected light?
 [[https://doi.org/10.1038/s41586-026-11395-6][Spectral observations of Earth as a habitable exoplanet analogue]]
@@ -206,6 +201,6 @@ In a cryptographic implementation, the server computes on encrypted selector val
 * Editorial note
 Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
 
-Original metadata and cited numerical claims checked on December 20, 2026. Experiments not independently reproduced. The Nature article was checked via journal-indexed text and extracted publisher manuscript; direct HTML retrieval and PDF screenshots were unavailable. Acceptance of CAUSA and the two conference-labeled Radar preprints has not been independently confirmed. Discovery used current arXiv listings and Nature; the cs.PL and cs.DB weekly listings were inaccessible, so coverage is selective rather than exhaustive. Diagrams and examples are original conceptual illustrations, not experimental data.
+Original metadata and cited numerical claims checked on December 20, 2026. Experiments not independently reproduced. The Nature article was checked via journal-indexed text and extracted publisher manuscript; direct HTML retrieval and PDF screenshots were unavailable. Acceptance of CAUSA and the two conference-labeled Radar preprints has not been independently confirmed. Discovery used current arXiv listings and Nature; the cs.PL and cs.DB weekly listings were inaccessible, so coverage is selective rather than exhaustive. Diagrams and examples are original conceptual illustrations, not experimental data. Publication review on January 1, 2027 rechecked the accessible CAUSA abstract; detailed Table III and mutant-count claims were removed because the original full text was unavailable during that review.
 
 FEEDBACK: Which papers or streams were useful, uninteresting, too shallow, too detailed, missing or overrepresented?
