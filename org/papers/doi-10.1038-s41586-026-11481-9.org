@@ -12,6 +12,6 @@
 #+VERIFICATION_SOURCE: https://www.nature.com/articles/s41586-026-11481-9
 
 * Editorial context
-Publisher abstract and author information verify metadata, metrological gains and storage duration. Direct full text unavailable; corroborated by https://arxiv.org/abs/2606.02500.
+Publisher abstract and author information verify metadata, the maximum reported metrological gains, and storage duration. Direct full text unavailable; corroborated by https://arxiv.org/abs/2606.02500.
 
 Metadata and cited findings checked against accessible primary-source text; findings not independently reproduced.
