@@ -9,7 +9,7 @@ December 21–27, 2026. A recurring challenge is to retain the relationships tha
 |--------+-------------------+----------+-------|
 | AI & Machine Learning | Spatial histories in robotics | Preprint | Yes |
 | Computing Systems | Graph-cut algorithmic foundations | Preprint, theoretical | Yes |
-| Software Engineering | Recovery from regression-inducing patches | Preprint | Yes |
+| Software Engineering | Recovery from regression-inducing patches | Preprint; author-reported Findings of AAMAS 2027 acceptance | Yes |
 | Science & Mathematics | Molecular spin squeezing | Nature, peer reviewed | Skim |
 
 * AI & Machine Learning: When a robot's routine changes
@@ -23,7 +23,7 @@ Can a robot learn where objects are likely to be after human activities, even wh
 The authors assembled repeated real-world RGB-D, LiDAR and inertial observations across two rooms, 180 sessions and 362 tracked object instances, including persistent identities and activity labels. Benchmark tasks distinguish building a spatial history from using it to predict object changes and infer events.
 
 ** What They Found
-In the shifted-routine condition, the ST2 receptacle prediction accuracy on changed objects was as follows (Section 5.2, Table 5):
+The out-of-distribution (OOD) evaluation deliberately reassigned timestamps across session pairs associated with different events while retaining the actual observations and activity histories (Section 3.2 and Appendix C.2). This tests disrupted timing cues rather than autonomous adaptation to naturally occurring schedule changes. In that condition, the ST2 receptacle prediction accuracy on changed objects was as follows (Section 5.2, Table 5):
 | LLM baseline inputs | Accuracy |
 |---------------------+----------|
 | History | 47.7% |
@@ -35,7 +35,7 @@ Within familiar routines, adding time raised the corresponding accuracy from 79.
 A clock can be a useful proxy for activity, but a meeting postponed to the afternoon may invalidate a morning-based expectation. The task is to learn context that transfers when the schedule changes, not simply memorize frequent locations. This illustrates distribution shift in embodied learning.
 
 ** Reasons to Be Skeptical
-Two rooms cannot establish broad generalization. The event-conditioned experiment supplies annotations; recognizing those activities autonomously is another problem. The authors report remaining difficulties in recovering events and locating moved objects.
+Two rooms cannot establish broad generalization. The OOD condition is a controlled timestamp perturbation, and the event-conditioned experiment supplies activity annotations; recognizing changes in real schedules and activities autonomously is another problem. The authors report remaining difficulties in recovering events and locating moved objects.
 
 ** Should You Read It?
 Yes. Sections 3 and 5.2 are useful for designing evaluations that separate sensing, memory and prediction. [[https://arxiv.org/html/2612.41439v1][Full paper]].
@@ -65,7 +65,7 @@ Yes, particularly Sections 1 and 2. This is algorithmic foundations rather than 
 
 * Software Engineering: Is a partially successful patch easy to repair?
 [[https://arxiv.org/abs/2612.41320v1][Patch-Conditioned Regression Recovery from Partial Success in Coding Agents]]
-December 24, 2026. Lang Hong Nguyet Anh and Ho Viet Duc Luong. Preprint.
+December 24, 2026. Lang Hong Nguyet Anh and Ho Viet Duc Luong. Preprint; author-reported acceptance to Findings of AAMAS 2027 (stated in the arXiv record, not independently confirmed in conference records).
 
 ** The Question
 If an agent fixes the requested issue but introduces a regression, can it recover without losing the progress already made?
@@ -77,13 +77,15 @@ Repair-the-Repair reconstructs 67 verified intermediate repository states from 4
 Complete first-attempt recovery ranged from 11.9% to 23.9% across the evaluated settings (Section 6.1). Explicitly identifying both goals improved regression repair across model settings, but did not consistently improve simultaneous recovery. Different intermediate patches for the same issue could yield different outcomes.
 
 ** What It Means
-Track two independent obligations rather than one success flag:
+Track two distinct obligations rather than one success flag. For recovery edits that can be applied and evaluated, the paper defines four behavioral outcomes:
 | Target fix preserved | Regression repaired | Outcome |
 |----------------------+---------------------+---------|
 | Yes | Yes | Complete recovery |
 | Yes | No | Regression remains |
 | No | Yes | Original progress lost |
 | No | No | Neither obligation met |
+
+The paper separately classifies edits that cannot be materialized or applied as invalid; these count as recovery failures but are not one of the four evaluable behavioral outcomes (Section 3).
 
 Original teaching example: an API patch correctly rejects expired tokens but inadvertently rejects valid tokens too. A follow-up patch must preserve the expiry check and restore valid access. Evaluate both independently before accepting the repair.
 
@@ -104,7 +106,7 @@ Can interacting polar molecules be prepared in collective quantum states that im
 The experiment traps calcium monofluoride molecules in optical tweezers, using rotational levels as effective spins. Dipolar exchange and timed control pulses generate collective correlations. The researchers also transfer the prepared states into hyperfine levels for storage.
 
 ** What They Found
-The published abstract reports a metrological gain of 2.2 +/- 0.3 dB without measurement correction and 3.0 +/- 0.3 dB after correction. Enhancement persists for up to 100 ms in the storage configuration. The authors demonstrate sensing of uniform and spatially varying fields and report nonclassical correlations. The gains are not a claim of a universal improvement for arbitrary measurements.
+The published abstract reports metrological gains of up to 2.2 +/- 0.3 dB without measurement correction and up to 3.0 +/- 0.3 dB after correction. Enhancement persists for up to 100 ms in the storage configuration. The authors demonstrate sensing of uniform and spatially varying fields and report nonclassical correlations. The gains are not a claim of a universal improvement for arbitrary measurements.
 
 ** What It Means
 Quantum correlations can be engineered as a resource, rather than treated only as a complication. For a variance-based gain, 3 dB corresponds approximately to halving the normalized variance, not doubling precision in every sense.
@@ -149,6 +151,6 @@ A single vertex can be separated by cutting two edges. So can adjacent pairs suc
 * Editorial note
 Research Signal is an AI-generated academic research briefing. It summarizes and analyzes third-party research. Original research is attributed to its authors. Consult the linked papers to verify findings and interpretations.
 
-Sources checked December 27, 2026. The three preprints' metadata and cited sections were inspected; results and proofs were not independently reproduced. The Nature paper's indexed original abstract and author information support the stated findings, with earlier author preprint corroboration; full journal retrieval was unavailable. Direct arXiv category listings were inaccessible, so discovery used targeted searches. Computing Systems is represented by graph algorithmic foundations rather than a deployed system.
+Sources checked December 27, 2026. The three preprints' metadata and cited sections were inspected; results and proofs were not independently reproduced. The Nature paper's indexed original abstract and author information support the stated findings, with earlier author preprint corroboration; full journal retrieval was unavailable. Direct arXiv category listings were inaccessible, so discovery used targeted searches. Computing Systems is represented by graph algorithmic foundations rather than a deployed system. Publication review on January 1, 2027 clarified the controlled timestamp-reassignment protocol, the distinction between invalid and evaluable recovery edits, the author-reported AAMAS acceptance, and the maximum reported metrological gains.
 
 FEEDBACK: Which papers or streams were useful, uninteresting, too shallow, too detailed, missing or overrepresented?
